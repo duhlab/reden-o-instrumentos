@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redenção Instrumentos Musicais · Bateria de escola de samba, percussão e acessórios</title>
+<meta name="description" content="Surdo, caixa, repinique, tamborim, cuíca, agogô, chocalho, baquetas, peles e talabartes. Monte seu pedido no site e feche pelo WhatsApp com a Redenção, há 28 anos na Santa Ifigênia, São Paulo. Envio para todo o Brasil.">
+<meta name="theme-color" content="#120a1e">
+<link rel="canonical" href="https://redencao-instrumentos.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redenção Instrumentos Musicais">
+<meta property="og:description" content="A loja do músico para o músico. Monte sua bateria e feche o pedido pelo WhatsApp.">
+<meta property="og:image" content="https://redencao-instrumentos.vercel.app/assets/og.jpg">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicStore","name":"Redenção Instrumentos Musicais","slogan":"A loja do músico para o músico","image":"https://redencao-instrumentos.vercel.app/assets/og.jpg","telephone":"+55 11 3222-4217","address":{"@type":"PostalAddress","streetAddress":"Rua General Osório, 51","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"01213-001","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-23.535912,"longitude":-46.6391932},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}],"sameAs":["https://www.instagram.com/redencaoinstrumentos/","https://www.facebook.com/redencaoinstrumentosmusicais"]}
+</script>
+<style>
+@font-face{font-family:"Big Shoulders";src:url(assets/fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Big Shoulders";src:url(assets/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders";src:url(assets/fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Figtree";src:url(assets/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+
+:root{
+  --noite:#120a1e; --noite-2:#1b1030; --noite-3:#261843; --linha:#3a2860;
+  --roxo:#6d2be0; --roxo-claro:#9b6bff;
+  --ouro:#ffc21f; --ouro-2:#ff9f1c;
+  --tinta:#f6f1e8; --tinta-2:#c3b6d9; --tinta-3:#8f80ab;
+  --papel:#efebe3; --papel-2:#e4dfd4; --carvao:#1a1324; --carvao-2:#5b5068;
+  --verde:#21c063; --vermelho:#ff4d5e; --zap:#1fae5b;
+  --r:18px; --r-s:12px;
+  --sombra:0 18px 40px -18px rgba(8,3,18,.65), 0 4px 12px -4px rgba(8,3,18,.35);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Big Shoulders", "Arial Narrow", sans-serif;
+  --body:"Figtree", system-ui, sans-serif;
+  --wrap:min(1240px, 100% - clamp(32px,6vw,80px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{font-family:var(--body);background:var(--noite);color:var(--tinta);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+::selection{background:var(--ouro);color:var(--noite)}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px;border-radius:6px}
+html{scrollbar-color:var(--linha) var(--noite)}
+::-webkit-scrollbar{width:11px;height:8px}::-webkit-scrollbar-track{background:var(--noite)}::-webkit-scrollbar-thumb{background:var(--linha);border-radius:10px;border:2px solid var(--noite)}
+input,textarea{caret-color:var(--ouro)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{width:var(--wrap);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.f{fill:currentColor;stroke:none}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .5s var(--ease),background .3s,box-shadow .4s var(--ease),color .3s}
+.btn:active{transform:scale(.97)}
+.btn-ouro{background:var(--ouro);color:#1a1000;box-shadow:0 10px 30px -10px rgba(255,194,31,.6),0 2px 6px -2px rgba(0,0,0,.4)}
+.btn-ouro:hover{background:#ffd04f;transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(255,194,31,.75),0 3px 8px -2px rgba(0,0,0,.4)}
+.btn-linha{border:1.5px solid rgba(246,241,232,.28);color:var(--tinta)}
+.btn-linha:hover{border-color:var(--tinta);background:rgba(246,241,232,.06)}
+.btn-zap{background:var(--zap);color:#fff;box-shadow:0 12px 30px -12px rgba(31,174,91,.7)}
+.btn-zap:hover{background:#22c066;transform:translateY(-2px)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* ---------- topo ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+.topo.solid{background:rgba(18,10,30,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.topo .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo img{height:46px;width:auto}
+.menu{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600}
+.menu a{text-decoration:none;color:var(--tinta-2);transition:color .25s}
+.menu a:hover{color:var(--tinta)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:pulso 2.2s infinite}
+.status.aberto{color:var(--verde);background:rgba(33,192,99,.12)}
+.status.fechado{color:var(--vermelho);background:rgba(255,77,94,.12)}
+@keyframes pulso{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 60%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.sacola-btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 15px;border-radius:999px;background:var(--tinta);color:var(--noite);font-weight:800;font-size:15px;transition:transform .5s var(--ease)}
+.sacola-btn:hover{transform:translateY(-1px)}
+.sacola-btn .qtd{min-width:24px;height:24px;border-radius:12px;background:var(--roxo);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 6px}
+.sacola-btn.pulou{animation:pula .7s var(--ease)}
+@keyframes pula{0%{transform:scale(1)}30%{transform:scale(1.14) rotate(-4deg)}60%{transform:scale(.96)}100%{transform:scale(1)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-top:104px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(70% 60% at 72% 46%, rgba(109,43,224,.42), transparent 70%),
+  radial-gradient(40% 40% at 90% 12%, rgba(255,159,28,.12), transparent 70%),
+  radial-gradient(45% 50% at 0% 30%, rgba(155,107,255,.12), transparent 70%)}
+.feixes{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen}
+.feixes span{position:absolute;top:-25%;width:30vw;height:115%;background:linear-gradient(180deg,rgba(190,160,255,.24),transparent 78%);filter:blur(26px);transform-origin:50% 0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:varre 9s ease-in-out infinite alternate}
+.feixes span:nth-child(1){left:42%;rotate:12deg}
+.feixes span:nth-child(2){left:72%;rotate:-14deg;animation-delay:-4.5s;background:linear-gradient(180deg,rgba(255,194,31,.2),transparent 72%)}
+@keyframes varre{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:0 2vw;min-height:min(calc(100svh - 170px),760px)}
+.hero-txt{position:relative;z-index:5;padding:24px 0 48px}
+.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(4rem,6.2vw,6.8rem);line-height:.86;letter-spacing:-.008em;text-wrap:balance;max-width:9.4ch}
+.hero h1 em{font-style:normal;color:var(--ouro)}
+.hero-lead{max-width:42ch;color:var(--tinta-2);font-size:clamp(17px,1.4vw,19px);margin-top:24px}
+.hero-lead strong{color:var(--tinta);font-weight:700}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-txt .status{margin-top:22px}
+.palco{position:relative;z-index:2;height:clamp(460px,46vw,700px);margin-right:-3vw}
+.palco .disco{position:absolute;left:50%;top:44%;width:88%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(109,43,224,.32) 0 40%,rgba(109,43,224,.08) 62%,transparent 70%);z-index:0}
+.palco .disco::before,.palco .disco::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(195,182,217,.12)}
+.palco .disco::after{inset:-2%;border:1.5px dashed rgba(255,194,31,.18);animation:gira 60s linear infinite}
+@keyframes gira{to{rotate:360deg}}
+.chao{position:absolute;left:50%;bottom:3%;width:105%;height:22%;translate:-50% 0;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(155,107,255,.3),rgba(109,43,224,.08) 60%,transparent 72%);z-index:0}
+.peca{position:absolute;z-index:var(--z,2);rotate:var(--r,0deg);transform-origin:50% 100%;animation:sobe 1.5s var(--ease) both;animation-delay:calc(var(--d) * 120ms + 150ms)}
+.peca img{width:100%;height:auto;filter:drop-shadow(0 34px 28px rgba(5,2,12,.75)) drop-shadow(0 6px 8px rgba(5,2,12,.5));transition:transform .9s var(--ease);animation:flutua 5.5s ease-in-out infinite alternate;animation-delay:calc(var(--d) * -1.1s)}
+.peca:hover img{transform:translateY(-12px) rotate(-2deg) scale(1.03)}
+@keyframes sobe{from{transform:translateY(70px) scale(.92);filter:blur(10px);opacity:0}to{transform:none;filter:none;opacity:1}}
+@keyframes flutua{from{translate:0 0}to{translate:0 -10px}}
+.pino{position:absolute;z-index:6;left:50%;top:var(--pt,-4%);translate:-50% 0;display:flex;align-items:center;gap:9px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(246,241,232,.96);color:var(--carvao);box-shadow:var(--sombra);font-size:13.5px;white-space:nowrap;transition:transform .5s var(--ease);animation:sobe 1.2s var(--ease) both;animation-delay:calc(var(--d) * 120ms + 1000ms)}
+.pino b{font-weight:800}
+.pino .pr{color:var(--roxo);font-weight:800}
+.pino .mais{width:30px;height:30px;border-radius:50%;background:var(--carvao);color:var(--ouro);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s}
+.pino .mais svg{width:17px;height:17px}
+.pino:hover{transform:translateY(-3px)}
+.pino:hover .mais{transform:rotate(90deg);background:var(--roxo);color:#fff}
+.pino::before{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:22px;background:linear-gradient(rgba(246,241,232,.85),transparent)}
+.vitrine{display:none}
+.hero-txt .status{display:none}
+.mini{display:none}
+.prova{position:relative;z-index:5;border-top:1px solid rgba(255,255,255,.08);padding:18px 0 22px;margin-top:-1px}
+.prova .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;font-size:15px;color:var(--tinta-2)}
+.prova span{display:inline-flex;align-items:center;gap:9px}
+.prova .estrelas{display:inline-flex;gap:2px;color:var(--ouro)}
+.prova .estrelas svg{width:16px;height:16px}
+.prova strong{color:var(--tinta)}
+
+/* ---------- títulos de seção ---------- */
+.sec{padding:clamp(80px,11vw,150px) 0}
+.sec-cab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sec h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:.88;letter-spacing:-.005em;text-wrap:balance}
+.sec-cab p{color:var(--tinta-2);max-width:48ch;font-size:18px}
+
+/* ---------- monte sua bateria ---------- */
+.montar{background:linear-gradient(180deg,var(--noite),#170d28 40%,var(--noite));position:relative}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--linha);color:var(--tinta-2);font-weight:700;font-size:14.5px;transition:all .3s var(--ease)}
+.chip:hover{border-color:var(--tinta-3);color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--tinta);color:var(--noite);border-color:var(--tinta)}
+.bancada{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.naipes{display:flex;flex-direction:column;border-top:1px solid var(--linha)}
+.naipe{display:grid;grid-template-columns:84px minmax(0,1fr) auto 118px;gap:20px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--linha);transition:background .4s}
+.naipe.ativo{background:linear-gradient(90deg,rgba(109,43,224,.16),transparent 70%)}
+.naipe .ft{width:84px;height:72px;display:grid;place-items:center}
+.naipe .ft img{max-height:72px;width:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5));transition:transform .7s var(--ease)}
+.naipe.ativo .ft img{transform:scale(1.08) rotate(-3deg)}
+.naipe h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:26px;line-height:1;letter-spacing:.01em}
+.sel{position:relative;margin-top:7px;max-width:100%}
+.sel{display:inline-block}.sel select{appearance:none;field-sizing:content;width:auto;max-width:100%;background:transparent;border:0;color:var(--tinta-2);font-size:14.5px;padding:2px 22px 2px 0;cursor:pointer;text-overflow:ellipsis}
+.sel select option{background:var(--noite-2);color:var(--tinta)}
+.sel::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--tinta-3);border-bottom:1.6px solid var(--tinta-3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel:hover select{color:var(--tinta)}
+.passo{display:inline-flex;align-items:center;border-radius:999px;background:var(--noite-3);padding:4px}
+.passo button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tinta);transition:background .25s}
+.passo button:hover{background:rgba(255,255,255,.1)}
+.passo button:disabled{opacity:.3;pointer-events:none}
+.passo output{min-width:34px;text-align:center;font-weight:800;font-size:17px}
+.naipe .tot{text-align:right;font-weight:700;font-size:16px}
+.naipe .tot small{display:block;font-weight:500;color:var(--tinta-3);font-size:12.5px}
+.resumo{position:sticky;top:96px;background:var(--tinta);color:var(--carvao);border-radius:var(--r);padding:26px;box-shadow:var(--sombra)}
+.resumo h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:30px;line-height:1}
+.resumo .lista{margin:16px 0;max-height:260px;overflow:auto;font-size:14.5px;display:flex;flex-direction:column;gap:6px;scrollbar-color:var(--papel-2) transparent}
+.resumo .lista div{display:flex;justify-content:space-between;gap:12px}
+.resumo .lista span:last-child{white-space:nowrap;font-weight:700}
+.resumo .vazio{color:var(--carvao-2);font-size:15px;margin:14px 0}
+.toggle{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:600;padding:14px 0;border-top:1px solid var(--papel-2);border-bottom:1px solid var(--papel-2);cursor:pointer}
+.toggle input{appearance:none;width:42px;height:24px;border-radius:12px;background:#cfc7d9;position:relative;transition:background .3s;cursor:pointer;flex:none}
+.toggle input::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .4s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.toggle input:checked{background:var(--roxo)}
+.toggle input:checked::after{transform:translateX(18px)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px}
+.total span{font-weight:600;color:var(--carvao-2)}
+.total strong{font-family:var(--display);font-weight:900;font-size:42px;line-height:1}
+.resumo .obs{font-size:13px;color:var(--carvao-2);min-height:18px;margin-bottom:16px}
+.resumo .btn{width:100%}
+
+/* ---------- catálogo ---------- */
+.catalogo{background:var(--papel);color:var(--carvao)}
+.catalogo .sec-cab p{color:var(--carvao-2)}
+.catalogo ::selection{background:var(--roxo);color:#fff}
+.filtros{position:sticky;top:76px;z-index:20;background:rgba(239,235,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:14px 0;margin-bottom:28px;border-bottom:1px solid var(--papel-2)}
+.filtros .wrap{display:flex;gap:14px;align-items:center}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--carvao-2);background:#fff;box-shadow:0 1px 2px rgba(26,19,36,.08);transition:all .3s var(--ease);display:inline-flex;align-items:center;gap:7px}
+.cat small{font-weight:600;opacity:.55;font-size:12.5px}
+.cat:hover{color:var(--carvao)}
+.cat[aria-pressed="true"]{background:var(--carvao);color:#fff}
+.busca{position:relative;flex:none;width:260px}
+.busca svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--carvao-2)}
+.busca input{width:100%;height:42px;border-radius:999px;border:1.5px solid var(--papel-2);background:#fff;padding:0 14px 0 42px;font-size:15px;color:var(--carvao);caret-color:var(--roxo);transition:border-color .3s}
+.busca input:focus{outline:none;border-color:var(--roxo)}
+.busca input::placeholder{color:#8a8095}
+.grupo{margin-bottom:56px}
+.grupo h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,3.4vw,44px);line-height:1;margin-bottom:20px;display:flex;align-items:baseline;gap:14px}
+.grupo h3 small{font-family:var(--body);font-size:14px;font-weight:600;color:var(--carvao-2);letter-spacing:0;text-transform:none}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 20px}
+.prod{display:flex;flex-direction:column;cursor:pointer;outline:none}
+.prod .foto{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#dcd8d2}
+.prod .foto.cut{background:radial-gradient(70% 60% at 50% 45%,#7a3df0,#4d1ba8)}
+.prod .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.prod .foto.cut img{object-fit:contain;padding:12%;filter:drop-shadow(0 14px 14px rgba(20,5,50,.5))}
+.prod:hover .foto img,.prod:focus-visible .foto img{transform:scale(1.06)}
+.prod:focus-visible .foto{outline:2px solid var(--roxo);outline-offset:3px}
+.prod .add{position:absolute;right:12px;bottom:12px;height:44px;padding:0 16px 0 13px;border-radius:999px;background:var(--carvao);color:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 10px 24px -10px rgba(10,5,20,.7);transition:transform .5s var(--ease),background .3s}
+.prod .add:hover{background:var(--roxo);transform:translateY(-2px)}
+.prod .add.ok{background:var(--zap)}
+.prod .tag{position:absolute;left:12px;top:12px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--ouro);color:#1a1000}
+.prod h4{font-size:16.5px;font-weight:700;line-height:1.3;margin-top:14px;text-wrap:balance}
+.prod .preco{margin-top:4px;font-weight:800;font-size:17px;color:var(--roxo)}
+.prod .preco.consulta{color:var(--carvao-2);font-weight:600;font-size:15px}
+.prod .preco small{font-weight:600;color:var(--carvao-2);font-size:13px}
+.nada{padding:60px 0;text-align:center;color:var(--carvao-2)}
+.nada strong{display:block;font-family:var(--display);font-size:34px;text-transform:uppercase;color:var(--carvao);margin-bottom:6px}
+
+/* ---------- serviços ---------- */
+.servicos .linhas{border-top:1px solid var(--linha)}
+.servico{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto;gap:20px 48px;align-items:center;padding:34px 0;border-bottom:1px solid var(--linha);transition:padding .6s var(--ease)}
+.servico:hover{padding-left:14px}
+.servico h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(30px,3.4vw,46px);line-height:.95}
+.servico p{color:var(--tinta-2);max-width:52ch}
+.servico a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ouro);text-decoration:none;white-space:nowrap}
+.servico a svg{transition:transform .5s var(--ease)}
+.servico a:hover svg{transform:translateX(5px)}
+
+/* ---------- loja ---------- */
+.loja{background:var(--noite-2)}
+.loja-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:stretch}
+.end{font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.25;margin:4px 0 26px}
+.end small{display:block;font-size:16px;color:var(--tinta-2);font-weight:500;margin-top:6px}
+.horas{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:22px}
+.horas td{padding:10px 0;border-bottom:1px solid var(--linha)}
+.horas td:last-child{text-align:right;font-weight:600}
+.horas tr.hoje td{color:var(--ouro);font-weight:800}
+.loja-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn-waze{background:#33ccff;color:#06202b;box-shadow:0 12px 30px -12px rgba(51,204,255,.6)}
+.btn-waze:hover{background:#5ad6ff;transform:translateY(-2px)}
+.mapa{border-radius:var(--r);overflow:hidden;min-height:420px;background:var(--noite-3);box-shadow:var(--sombra);position:relative}
+.mapa-alt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;color:var(--tinta-2);text-decoration:none}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(195deg) saturate(.7) contrast(.92)}
+/* ---------- avaliações ---------- */
+.depos{background:var(--noite);overflow:hidden;padding-bottom:clamp(70px,9vw,120px)}
+.depo-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:clamp(40px,5vw,64px)}
+.depos h2{flex:0 1 auto}
+.nota{font-family:var(--display);font-weight:900;font-size:clamp(72px,8vw,104px);line-height:1;color:var(--ouro);display:flex;align-items:center;gap:16px;padding-bottom:4px}
+.nota-info{display:flex;flex-direction:column;gap:8px}
+.nota .estrelas{display:flex;gap:3px;color:var(--ouro)}
+.nota .estrelas svg{width:20px;height:20px}
+.nota small{font-family:var(--body);font-size:14px;font-weight:600;color:var(--tinta-2);line-height:1.3}
+.depo{display:flex;flex-direction:column;gap:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.fila{display:flex;gap:18px;width:max-content;animation:corre 90s linear infinite}
+.fila.inv{animation-name:volta;animation-duration:105s}
+.depo:hover .fila{animation-play-state:paused}
+@keyframes corre{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
+@keyframes volta{from{transform:translateX(calc(-50% - 9px))}to{transform:translateX(0)}}
+.av{width:380px;flex:none;display:flex;flex-direction:column;gap:16px;padding:24px 24px 22px;border-radius:var(--r);background:var(--noite-2);border:1px solid var(--linha);box-shadow:0 20px 40px -28px rgba(0,0,0,.8)}
+.av .est{display:flex;gap:2px;color:var(--ouro)}
+.av .est svg{width:15px;height:15px}
+.av p{font-size:16px;line-height:1.5;color:var(--tinta);flex:1}
+.av footer{display:flex;align-items:center;gap:12px;font-size:14px}
+.av .ini{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--roxo);color:#fff;font-size:15px}
+.av:nth-child(3n+2) .ini{background:var(--ouro);color:#1a1000}
+.av:nth-child(3n) .ini{background:#2f7d5b}
+.av footer b{display:block;font-weight:700}
+.av footer span{color:var(--tinta-3);font-size:13px}
+@media (max-width:720px){.av{width:290px;padding:20px}.av p{font-size:15px}.fila{animation-duration:70s}.fila.inv{animation-duration:82s}}
+/* ---------- rodapé ---------- */
+.rodape{padding:72px 0 calc(36px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.06)}
+.rodape .topo-r{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-start}
+.rodape .frase{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(40px,6vw,76px);line-height:.85;max-width:12ch}
+.rodape .frase em{font-style:normal;color:var(--ouro)}
+.redes{display:flex;gap:10px}
+.redes a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--linha);transition:all .3s var(--ease)}
+.redes a:hover{background:var(--tinta);color:var(--noite);border-color:var(--tinta);transform:translateY(-2px)}
+.rodape .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:56px;padding-top:24px;border-top:1px solid var(--linha);font-size:14px;color:var(--tinta-3)}
+.rodape .base a{color:var(--tinta-2)}
+.rodape .base a:hover{color:var(--ouro)}
+
+/* ---------- painéis (sacola e produto) ---------- */
+.veu{position:fixed;inset:0;z-index:80;background:rgba(10,5,18,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+.veu.on{opacity:1;pointer-events:auto}
+.painel{position:fixed;z-index:90;top:0;right:0;bottom:0;width:min(470px,100%);background:var(--tinta);color:var(--carvao);display:flex;flex-direction:column;transform:translateX(104%);transition:transform .7s var(--ease);box-shadow:-30px 0 60px -20px rgba(0,0,0,.5)}
+.painel.on{transform:none}
+.painel ::selection{background:var(--roxo);color:#fff}
+.painel input,.painel textarea,.painel select{caret-color:var(--roxo)}
+.painel-cab{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--papel-2)}
+.painel-cab h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:32px;line-height:1}
+.fechar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--papel);transition:background .3s,transform .5s var(--ease)}
+.fechar:hover{background:var(--papel-2);transform:rotate(90deg)}
+.painel-corpo{flex:1;overflow-y:auto;padding:8px 24px 24px;scrollbar-color:var(--papel-2) transparent}
+.painel-pe{padding:18px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--papel-2);background:#fff}
+.item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--papel-2);align-items:center;animation:entra .6s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+.item .th{width:76px;height:76px;border-radius:12px;overflow:hidden;background:#dcd8d2}
+.item .th.cut{background:radial-gradient(circle,#7a3df0,#4d1ba8)}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item .th.cut img{object-fit:contain;padding:8px}
+.item h4{font-size:15px;font-weight:700;line-height:1.3}
+.item .op{font-size:13px;color:var(--carvao-2)}
+.item .pr{font-size:14.5px;font-weight:800;color:var(--roxo);margin-top:3px}
+.item .pr.consulta{color:var(--carvao-2);font-weight:600}
+.item .passo{background:var(--papel);margin-top:8px}
+.item .passo button{width:32px;height:32px;color:var(--carvao)}
+.item .passo button:hover{background:var(--papel-2)}
+.item .passo output{min-width:28px;font-size:15px}
+.remover{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--carvao-2);align-self:start;transition:color .2s,background .2s}
+.remover:hover{color:var(--vermelho);background:#fde8ea}
+.sac-vazia{text-align:center;padding:64px 12px;color:var(--carvao-2)}
+.sac-vazia strong{display:block;font-family:var(--display);font-size:34px;text-transform:uppercase;color:var(--carvao);line-height:1;margin-bottom:10px}
+.sac-vazia .btn{margin-top:22px}
+.linha-tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.linha-tot span{color:var(--carvao-2);font-weight:600;font-size:15px}
+.linha-tot strong{font-family:var(--display);font-size:38px;font-weight:900;line-height:1}
+.aviso{font-size:13px;color:var(--carvao-2);margin:6px 0 14px}
+.painel-pe .btn{width:100%}
+.form{display:flex;flex-direction:column;gap:18px;padding-top:18px}
+.campo label,.campo legend{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px;color:var(--carvao)}
+.campo input,.campo textarea{width:100%;border:1.5px solid var(--papel-2);background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;color:var(--carvao);transition:border-color .3s}
+.campo input:focus,.campo textarea:focus{outline:none;border-color:var(--roxo)}
+.campo input[aria-invalid="true"]{border-color:var(--vermelho)}
+.campo .erro{color:#c4162a;font-size:13px;margin-top:6px;display:none}
+.campo .erro.on{display:block}
+fieldset{border:0;min-width:0}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{margin:0;font-weight:600}
+.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes span{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--papel-2);background:#fff;font-size:14.5px;cursor:pointer;transition:all .25s}
+.opcoes input:checked+span{background:var(--carvao);color:#fff;border-color:var(--carvao)}
+.opcoes input:focus-visible+span{outline:2px solid var(--roxo);outline-offset:2px}
+.duas{display:grid;grid-template-columns:140px 1fr;gap:10px}
+.voltar{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--carvao-2);margin-top:12px}
+.voltar:hover{color:var(--carvao)}
+
+/* painel produto */
+.pp-foto{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#dcd8d2;margin-top:16px}
+.pp-foto.cut{background:radial-gradient(70% 60% at 50% 45%,#7a3df0,#4d1ba8)}
+.pp-foto img{width:100%;height:100%;object-fit:cover;animation:entra .6s var(--ease)}
+.pp-foto.cut img{object-fit:contain;padding:10%}
+.miniaturas{display:flex;gap:8px;margin-top:10px}
+.miniaturas button{width:64px;height:64px;border-radius:10px;overflow:hidden;opacity:.55;transition:opacity .3s;background:#dcd8d2}
+.miniaturas button[aria-pressed="true"],.miniaturas button:hover{opacity:1;outline:2px solid var(--carvao);outline-offset:2px}
+.miniaturas img{width:100%;height:100%;object-fit:cover}
+.pp-nome{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:38px;line-height:.95;margin-top:22px;text-wrap:balance}
+.pp-preco{font-weight:800;font-size:24px;color:var(--roxo);margin-top:8px}
+.pp-preco.consulta{font-size:17px;color:var(--carvao-2);font-weight:600}
+.pp-desc{color:var(--carvao-2);margin-top:12px;font-size:16px}
+.pp-op{margin-top:22px}
+.pp-op legend{font-size:13.5px;font-weight:700;margin-bottom:8px}
+.pp-qtd{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.pp-qtd .passo{background:var(--papel)}
+.pp-qtd .passo button{color:var(--carvao)}
+.pp-qtd .passo button:hover{background:var(--papel-2)}
+
+/* voador e aviso */
+.voa{position:fixed;z-index:200;pointer-events:none;border-radius:14px;overflow:hidden;box-shadow:var(--sombra);transition:transform .85s cubic-bezier(.5,-0.3,.6,1),opacity .85s ease-in,border-radius .85s}
+.voa img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:150;transform:translate(-50%,140%);background:var(--carvao);color:#fff;padding:12px 14px 12px 18px;border-radius:999px;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;box-shadow:var(--sombra);transition:transform .6s var(--ease);max-width:calc(100% - 32px)}
+.toast{visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .6s var(--ease)}
+.toast button{background:var(--ouro);color:#1a1000;font-weight:800;height:36px;padding:0 14px;border-radius:999px;white-space:nowrap}
+.toast .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* barra fixa mobile */
+.barra{display:none}
+
+/* entrada ao rolar */
+.rev{opacity:1;transform:none}
+.js .rev{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.js .rev.vis{opacity:1;transform:none}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1100px){
+  .menu{display:none}
+  .bancada{grid-template-columns:1fr}
+  .resumo{position:relative;top:0}
+  .mini{display:flex;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;align-items:center;justify-content:space-between;gap:12px;height:62px;padding:0 8px 0 20px;margin-top:-4px;border-radius:999px;background:var(--tinta);color:var(--carvao);box-shadow:0 16px 40px -12px rgba(0,0,0,.7);transition:opacity .4s,translate .5s var(--ease)}
+  .mini.off{opacity:0;translate:0 20px;pointer-events:none}
+  .mini span{display:flex;flex-direction:column;line-height:1.15;font-size:13px;color:var(--carvao-2);font-weight:600}
+  .mini strong{font-family:var(--display);font-size:26px;font-weight:900;color:var(--carvao)}
+  .mini a{height:46px;padding:0 18px;border-radius:999px;background:var(--carvao);color:var(--ouro);font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+}
+@media (max-width:860px){
+  .sec-cab{grid-template-columns:1fr}
+  .loja-grid{grid-template-columns:1fr}
+  .mapa{min-height:320px}
+  .servico{grid-template-columns:1fr;gap:10px}
+  .avals-old{grid-template-columns:1fr}
+  .filtros .wrap{position:relative;gap:8px}
+  .busca{width:42px;flex:none;order:2;position:relative}
+  .busca svg{left:12px;pointer-events:none;z-index:1}
+  .busca input{padding:0 0 0 40px;color:transparent;cursor:pointer}
+  .busca input::placeholder{color:transparent}
+  .busca:focus-within,.busca.cheia{position:absolute;left:0;right:0;top:0;bottom:0;width:auto;z-index:3}
+  .busca:focus-within input,.busca.cheia input{color:var(--carvao);padding:0 14px 0 42px;cursor:text}
+  .busca:focus-within input::placeholder{color:#8a8095}
+  .cats{mask-image:linear-gradient(90deg,#000 88%,transparent)}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .topo .wrap{height:66px;gap:12px}
+  .logo img{height:38px}
+  .topo .status{display:none}
+  .sacola-btn{height:42px;padding:0 14px 0 12px}
+  .sacola-btn .rot{display:none}
+  .hero{padding-top:84px}
+  .hero-grid{display:flex;flex-direction:column;min-height:0}
+  .hero-txt{display:contents}
+  .hero h1{order:1;font-size:clamp(2.9rem,13.4vw,4.4rem);max-width:none;margin-top:14px}
+  .hero-lead{order:2;font-size:16px;margin-top:16px}
+  .palco{order:3;height:auto;aspect-ratio:1/.86;width:calc(100% + 20px);margin:6px -10px 0}
+  .pino{display:none}
+  .hero-acoes{order:4;width:100%;margin-top:4px}
+  .hero-acoes .btn{flex:1 1 100%}
+  .hero-txt .status{order:5;align-self:flex-start;margin-top:16px;display:inline-flex}
+  .vitrine{order:6;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -20px 0;padding:2px 20px 6px;scrollbar-width:none}
+  .vitrine::-webkit-scrollbar{display:none}
+  .vit{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;height:62px;padding:6px 6px 6px 8px;border-radius:18px;background:var(--noite-3);border:1px solid var(--linha);color:var(--tinta)}
+  .vit img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+  .vit span{display:flex;flex-direction:column;line-height:1.2;font-size:13.5px;text-align:left}
+  .vit b{font-weight:700}
+  .vit .pr{color:var(--ouro);font-weight:800}
+  .vit .mais{width:40px;height:40px;border-radius:12px;background:var(--ouro);color:#1a1000;display:grid;place-items:center;margin-left:4px}
+  .prova{margin-top:26px}
+  .prova .wrap{font-size:14px;gap:10px 22px}
+  .naipe{grid-template-columns:60px minmax(0,1fr) auto;grid-template-areas:"ft nm nm" "ft ps tt";gap:8px 14px}
+  .naipe .ft{grid-area:ft;width:60px;height:60px}
+  .naipe .ft img{max-height:58px}
+  .naipe .nm{grid-area:nm}
+  .naipe .passo{grid-area:ps;justify-self:start}
+  .naipe .tot{grid-area:tt}
+  .naipe h3{font-size:22px}
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .prod h4{font-size:15px}
+  .prod .add{right:8px;bottom:8px;height:40px;width:40px;padding:0;justify-content:center}
+  .prod .add .rot{display:none}
+  .filtros{top:66px}
+  .barra{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;height:58px;border-radius:999px;background:var(--ouro);color:#1a1000;align-items:center;justify-content:space-between;padding:0 8px 0 22px;font-weight:800;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);transform:translateY(160%);transition:transform .6s var(--ease)}
+  .barra.on{transform:none}
+  .barra span:last-child{background:var(--noite);color:var(--tinta);height:44px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .duas{grid-template-columns:1fr}
+  .nota{font-size:80px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-caminhao" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+</svg>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Redenção Instrumentos Musicais, início"><img src="assets/img/logo.png" alt="Redenção Instrumentos Musicais" width="298" height="135"></a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#montar">Monte sua bateria</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#servicos">Manutenção</a>
+      <a href="#loja">A loja</a>
+    </nav>
+    <span class="status" data-status><i></i><span>Horário</span></span>
+    <button class="sacola-btn" id="abrirSacola" aria-label="Abrir sacola">
+      <svg class="i"><use href="#i-sacola"/></svg><span class="rot">Sacola</span><span class="qtd num" data-qtd>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="h1">
+    <div class="feixes" aria-hidden="true"><span></span><span></span></div>
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <h1 id="h1">Tudo que a sua bateria <em>leva pra avenida.</em></h1>
+        <p class="hero-lead">Surdo, caixa, repinique, tamborim, cuíca e cada baqueta, pele e talabarte. Separa aqui no site e fecha o pedido no WhatsApp com quem entende: <strong>28 anos na Santa Ifigênia.</strong></p>
+        <div class="hero-acoes">
+          <a class="btn btn-ouro" href="#montar">Montar minha bateria <svg class="i"><use href="#i-seta"/></svg></a>
+          <a class="btn btn-linha" href="#catalogo">Ver o catálogo</a>
+        </div>
+        <span class="status" data-status><i></i><span>Horário</span></span>
+      </div>
+      <div class="palco" id="palco" aria-label="Instrumentos em destaque"><div class="disco"></div><div class="chao"></div></div>
+      <div class="vitrine" id="vitrine" aria-label="Adicionar instrumentos em destaque"></div>
+    </div>
+    <div class="prova">
+      <div class="wrap">
+        <span><span class="estrelas" aria-hidden="true"><svg class="i f"><use href="#i-estrela"/></svg><svg class="i f"><use href="#i-estrela"/></svg><svg class="i f"><use href="#i-estrela"/></svg><svg class="i f"><use href="#i-estrela"/></svg><svg class="i f"><use href="#i-estrela"/></svg></span><strong class="num">4,7</strong> no Google · 981 avaliações</span>
+        <span><svg class="i"><use href="#i-caminhao"/></svg>Envio para todo o Brasil</span>
+        <span><svg class="i"><use href="#i-pin"/></svg>Rua General Osório, 51 · Santa Ifigênia, SP</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec montar" id="montar" aria-labelledby="t-montar">
+    <div class="wrap">
+      <div class="sec-cab rev">
+        <h2 id="t-montar">Monte sua bateria</h2>
+        <p>Vai equipar o bloco, a ala ou a escola? Diz quantos ritmistas tem em cada naipe, escolhe o modelo e a conta sai na hora, já com talabarte e baqueta de cada um.</p>
+      </div>
+      <div class="presets rev" role="group" aria-label="Sugestões de bateria">
+        <button class="chip" data-preset="pequeno" aria-pressed="false">Bloco de rua · 12 ritmistas</button>
+        <button class="chip" data-preset="medio" aria-pressed="false">Bloco grande · 30 ritmistas</button>
+        <button class="chip" data-preset="escola" aria-pressed="false">Bateria de escola · 80 ritmistas</button>
+        <button class="chip" data-preset="zerar" aria-pressed="false">Zerar</button>
+      </div>
+      <div class="bancada">
+        <div class="naipes rev" id="naipes"></div>
+        <div class="mini off" id="mini" aria-hidden="true"><span><strong class="num" id="miniTot">R$ 0</strong><span id="miniTxt">0 ritmistas</span></span><a href="#t-resumo">Ver resumo</a></div>
+        <aside class="resumo rev" aria-labelledby="t-resumo">
+          <h3 id="t-resumo">Sua bateria</h3>
+          <div class="lista num" id="resumoLista" aria-live="polite"></div>
+          <label class="toggle"><input type="checkbox" id="comAcess" checked> Incluir talabartes, baquetas e macetas</label>
+          <div class="total"><span>Total</span><strong class="num" id="resumoTotal">R$ 0</strong></div>
+          <p class="obs" id="resumoObs"></p>
+          <button class="btn btn-ouro" id="levarBateria" disabled style="background:var(--carvao);color:var(--ouro);box-shadow:none">Colocar tudo na sacola</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec catalogo" id="catalogo" aria-labelledby="t-cat">
+    <div class="wrap">
+      <div class="sec-cab rev">
+        <h2 id="t-cat">O catálogo</h2>
+        <p>Instrumento, peça de reposição e acessório, com foto e preço. O que está como “sob consulta” entra no pedido do mesmo jeito: a equipe te passa o valor no WhatsApp.</p>
+      </div>
+    </div>
+    <div class="filtros">
+      <div class="wrap">
+        <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+        <label class="busca"><span class="sr">Buscar no catálogo</span><svg class="i"><use href="#i-busca"/></svg><input type="search" id="busca" placeholder="Buscar: surdo, pele 14, baqueta…" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="wrap" id="lista"></div>
+  </section>
+
+  <section class="sec servicos" id="servicos" aria-labelledby="t-serv">
+    <div class="wrap">
+      <div class="sec-cab rev">
+        <h2 id="t-serv">Além do balcão</h2>
+        <p>Instrumento a gente não só vende: a gente conserta, regula e deixa com a cara do seu grupo.</p>
+      </div>
+      <div class="linhas">
+        <div class="servico rev"><h3>Manutenção de percussão</h3><p>Troca de pele, bordão, ganchos e tirantes, afinação e regulagem de surdo, caixa, repinique, tamborim e cuíca. Traz o instrumento cansado que ele volta pronto pra avenida.</p><a href="#" data-zap="Olá, Redenção! Vim pelo site e quero orçar uma manutenção de instrumento.">Orçar manutenção <svg class="i"><use href="#i-seta"/></svg></a></div>
+        <div class="servico rev"><h3>Personalização</h3><p>Peles sublimadas e instrumentos com as cores e o símbolo da sua escola, bloco ou grupo de pagode.</p><a href="#" data-zap="Olá, Redenção! Vim pelo site e quero personalizar instrumentos.">Quero personalizar <svg class="i"><use href="#i-seta"/></svg></a></div>
+        <div class="servico rev"><h3>Testa antes de levar</h3><p>Na loja você pega o instrumento na mão, ouve o som e sai com a orientação de quem vive bateria há 28 anos.</p><a href="#loja">Como chegar <svg class="i"><use href="#i-seta"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec loja" id="loja" aria-labelledby="t-loja">
+    <div class="wrap">
+      <div class="loja-grid">
+        <div class="rev">
+          <h2 id="t-loja" style="font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:.88">A loja</h2>
+          <p class="end">Rua General Osório, 51<small>Santa Ifigênia · São Paulo/SP · CEP 01213-001</small></p>
+          <p style="margin-bottom:14px"><span class="status" data-status><i></i><span>Horário</span></span></p>
+          <table class="horas num" id="horas"><caption class="sr">Horário de funcionamento</caption><tbody></tbody></table>
+          <div class="loja-acoes">
+            <a class="btn btn-waze" href="https://waze.com/ul?q=Rua%20General%20Os%C3%B3rio%2C%2051%2C%20S%C3%A3o%20Paulo&navigate=yes" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg>Ir com Waze</a>
+            <a class="btn btn-linha" href="https://www.google.com/maps/dir/?api=1&destination=Reden%C3%A7%C3%A3o%20Instrumentos%20Musicais%2C%20R.%20Gen.%20Os%C3%B3rio%2C%2051%20-%20Santa%20Ifig%C3%AAnia%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>Google Maps</a>
+            <a class="btn btn-linha" href="tel:+551132224217"><svg class="i"><use href="#i-fone"/></svg>(11) 3222-4217</a>
+          </div>
+        </div>
+        <div class="mapa rev">
+          <a class="mapa-alt" href="https://www.google.com/maps/search/?api=1&query=Reden%C3%A7%C3%A3o%20Instrumentos%20Musicais%20R.%20Gen.%20Os%C3%B3rio%2051" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>Abrir no Google Maps</a>
+          <iframe title="Mapa da Redenção Instrumentos Musicais" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Reden%C3%A7%C3%A3o+Instrumentos+Musicais,+R.+Gen.+Os%C3%B3rio,+51+-+Santa+Ifig%C3%AAnia,+S%C3%A3o+Paulo&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec depos" id="avaliacoes" aria-labelledby="t-depo">
+    <div class="wrap depo-cab rev">
+      <h2 id="t-depo">Quem toca, recomenda</h2>
+      <div class="nota num" aria-label="Nota 4,7 de 5 no Google">4,7<span class="nota-info"><span class="estrelas" aria-hidden="true"><svg class="i f"><use href="#i-estrela"/></svg><svg class="i f"><use href="#i-estrela"/></svg><svg class="i f"><use href="#i-estrela"/></svg><svg class="i f"><use href="#i-estrela"/></svg><svg class="i f"><use href="#i-estrela"/></svg></span><small>981 avaliações no Google</small></span></div>
+    </div>
+    <div class="depo" id="depo"></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="topo-r">
+      <p class="frase">A loja do músico <em>para o músico.</em></p>
+      <div>
+        <div class="redes">
+          <a href="https://www.instagram.com/redencaoinstrumentos/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i"><use href="#i-insta"/></svg></a>
+          <a href="https://www.facebook.com/redencaoinstrumentosmusicais" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i"><use href="#i-face"/></svg></a>
+          <a href="https://www.youtube.com/results?search_query=Reden%C3%A7%C3%A3o+Instrumentos+Musicais" target="_blank" rel="noopener" aria-label="YouTube"><svg class="i"><use href="#i-yt"/></svg></a>
+          <a href="#" data-zap="Olá, Redenção! Vim pelo site." aria-label="WhatsApp"><svg class="i f"><use href="#i-zap"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="base">
+      <span>© <span id="ano">2026</span> Redenção Instrumentos Musicais · Rua General Osório, 51 · São Paulo/SP</span>
+      <span>Site desenvolvido por <a href="https://www.instagram.com/duh.lab/" target="_blank" rel="noopener">Duh Lab</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="barra" id="barra" aria-label="Abrir sacola"><span class="num" id="barraTxt">0 itens</span><span><svg class="i"><use href="#i-sacola"/></svg>Ver sacola</span></button>
+
+<div class="veu" id="veu"></div>
+
+<aside class="painel" id="pSacola" aria-labelledby="t-sacola" role="dialog" aria-modal="true" hidden>
+  <div class="painel-cab"><h2 id="t-sacola">Sua sacola</h2><button class="fechar" data-fechar aria-label="Fechar sacola"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="painel-corpo" id="sacCorpo"></div>
+  <div class="painel-pe" id="sacPe"></div>
+</aside>
+
+<aside class="painel" id="pProd" aria-labelledby="pp-nome" role="dialog" aria-modal="true" hidden>
+  <div class="painel-cab"><h2 style="font-size:22px">Produto</h2><button class="fechar" data-fechar aria-label="Fechar produto"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="painel-corpo" id="ppCorpo"></div>
+  <div class="painel-pe" id="ppPe"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="t" id="toastTxt"></span><button id="toastBtn">Ver sacola</button></div>
+
+<script src="assets/produtos.js"></script>
+<script>
+document.documentElement.classList.add('js');
+const ZAP='5511980620357';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const P=Object.fromEntries(PRODUTOS.map(p=>[p.id,p]));
+const ico=(id,cls='i')=>`<svg class="${cls}"><use href="#i-${id}"/></svg>`;
+const src=(img,s='-s')=>`assets/img/${img}${s}.webp`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- preço / variação ---------- */
+function optOf(p,i){return p.opts?p.opts.itens[i??0]:null}
+function precoDe(p,i){const o=optOf(p,i);return o&&o.price!=null?o.price:p.price}
+function imgDe(p,i){const o=optOf(p,i);return (o&&o.img)||p.img}
+function isCut(img){return img.startsWith('p')}
+function precoTxt(p){
+  if(p.price==null)return '<span class="preco consulta">Sob consulta</span>';
+  const ps=p.opts?p.opts.itens.map(o=>o.price??p.price):[p.price];const mn=Math.min(...ps);
+  return `<span class="preco num">${ps.some(x=>x!==mn)?'<small>a partir de </small>':''}${brl(mn)}</span>`;
+}
+
+/* ---------- sacola ---------- */
+let sacola=store.get('redencao-sacola',[]);
+sacola=sacola.filter(i=>P[i.id]);
+function salvar(){store.set('redencao-sacola',sacola);renderContagem();if(painelAberto==='pSacola')renderSacola()}
+function adicionar(id,opt=0,qtd=1,origem){
+  const k=id+'|'+opt;const it=sacola.find(i=>i.k===k);
+  if(it)it.q+=qtd;else sacola.push({k,id,o:opt,q:qtd});
+  salvar();
+  if(origem)voar(origem,imgDe(P[id],opt));
+  const p=P[id];const o=optOf(p,opt);
+  toast(`${qtd>1?qtd+'x ':''}${p.nome}${o?' · '+o.l:''} na sacola`);
+}
+function contar(){return sacola.reduce((a,i)=>a+i.q,0)}
+function somar(){return sacola.reduce((a,i)=>{const v=precoDe(P[i.id],i.o);return a+(v!=null?v*i.q:0)},0)}
+function renderContagem(){
+  const n=contar();$$('[data-qtd]').forEach(e=>e.textContent=n);
+  $('#barraTxt').textContent=n?`${n} ${n>1?'itens':'item'} · ${brl2(somar())}`:'Sacola vazia';
+  $('#barra').classList.toggle('on',n>0&&!(typeof noMontar!=='undefined'&&noMontar&&innerWidth<=1100));
+}
+function pular(){const b=$('#abrirSacola');b.classList.remove('pulou');void b.offsetWidth;b.classList.add('pulou')}
+function voar(el,img){
+  const r=el.getBoundingClientRect();const alvo=(innerWidth<=720&&$('#barra').classList.contains('on'))?$('#barra'):$('#abrirSacola');const t=alvo.getBoundingClientRect();
+  const s=Math.min(110,Math.max(70,r.width*.5));
+  const v=document.createElement('div');v.className='voa';v.style.cssText=`left:${r.left+r.width/2-s/2}px;top:${r.top+r.height/2-s/2}px;width:${s}px;height:${s}px;background:${isCut(img)?'#5b22c4':'#dcd8d2'}`;
+  v.innerHTML=`<img src="${src(img)}" alt="" style="${isCut(img)?'object-fit:contain;padding:8px':''}">`;document.body.appendChild(v);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);v.style.transform=`translate(${dx}px,${dy}px) scale(.18) rotate(18deg)`;v.style.opacity='.3';v.style.borderRadius='50%'}));
+  setTimeout(()=>{v.remove();pular()},860);
+}
+let toastT;function toast(t){$('#toastTxt').textContent=t;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),3200)}
+$('#toastBtn').onclick=()=>{$('#toast').classList.remove('on');abrir('pSacola')};
+
+/* ---------- painéis ---------- */
+let painelAberto=null,ultimoFoco=null;
+function abrir(id){
+  if(painelAberto&&painelAberto!==id)fechar(true);
+  ultimoFoco=document.activeElement;painelAberto=id;$('#toast').classList.remove('on');const p=document.getElementById(id);
+  if(id==='pSacola'){etapa='itens';renderSacola()}
+  p.hidden=false;requestAnimationFrame(()=>{p.classList.add('on');$('#veu').classList.add('on')});
+  document.body.style.overflow='hidden';setTimeout(()=>p.querySelector('.fechar').focus({preventScroll:true}),350);
+}
+function fechar(semFoco){
+  if(!painelAberto)return;const p=document.getElementById(painelAberto);p.classList.remove('on');$('#veu').classList.remove('on');
+  const pp=p;setTimeout(()=>{if(!pp.classList.contains('on'))pp.hidden=true},700);
+  painelAberto=null;document.body.style.overflow='';if(!semFoco&&ultimoFoco)ultimoFoco.focus({preventScroll:true});
+}
+$('#veu').onclick=()=>fechar();$$('[data-fechar]').forEach(b=>b.onclick=()=>fechar());
+addEventListener('keydown',e=>{if(e.key==='Escape')fechar();if(e.key==='Tab'&&painelAberto){const f=[...document.getElementById(painelAberto).querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}});
+$('#abrirSacola').onclick=()=>abrir('pSacola');$('#barra').onclick=()=>abrir('pSacola');
+
+/* ---------- produto ---------- */
+let pp={id:null,o:0,q:1,f:0};
+function abrirProduto(id){pp={id,o:0,q:1,f:0};renderProduto();abrir('pProd')}
+function renderProduto(){
+  const p=P[pp.id];const fotos=p.fotos||[p.img];const img=p.opts&&optOf(p,pp.o).img?imgDe(p,pp.o):fotos[pp.f]||p.img;const v=precoDe(p,pp.o);
+  $('#ppCorpo').innerHTML=`
+    <div class="pp-foto ${isCut(img)?'cut':''}"><img src="${src(img,'')}" alt="${esc(p.nome)}"></div>
+    ${fotos.length>1?`<div class="miniaturas">${fotos.map((f,i)=>`<button aria-label="Foto ${i+1}" aria-pressed="${img===f}" data-f="${i}"><img src="${src(f)}" alt=""></button>`).join('')}</div>`:''}
+    <h3 class="pp-nome" id="pp-nome">${esc(p.nome)}</h3>
+    <p class="pp-preco num ${v==null?'consulta':''}">${v==null?'Sob consulta · a equipe confirma o valor no WhatsApp':brl2(v)}</p>
+    <p class="pp-desc">${esc(p.desc)}</p>
+    ${p.opts?`<fieldset class="pp-op"><legend>${esc(p.opts.nome)}</legend><div class="opcoes">${p.opts.itens.map((o,i)=>`<label><input type="radio" name="ppop" value="${i}" ${i===pp.o?'checked':''}><span>${esc(o.l)}${o.price!=null&&o.price!==p.price?' · '+brl(o.price):''}</span></label>`).join('')}</div></fieldset>`:''}
+    <div class="pp-qtd"><strong>Quantidade</strong><div class="passo"><button data-pq="-1" aria-label="Menos" ${pp.q<=1?'disabled':''}>${ico('menos')}</button><output class="num">${pp.q}</output><button data-pq="1" aria-label="Mais">${ico('mais')}</button></div></div>`;
+  $('#ppPe').innerHTML=`<button class="btn btn-ouro" id="ppAdd" style="background:var(--carvao);color:#fff;box-shadow:none">${ico('sacola')}${v==null?'Adicionar para orçar':'Adicionar · '+brl2(v*pp.q)}</button>`;
+  $$('#ppCorpo [data-f]').forEach(b=>b.onclick=()=>{pp.f=+b.dataset.f;if(p.opts)pp.o=p.opts.itens.findIndex(o=>o.img===fotos[pp.f]);if(pp.o<0)pp.o=0;renderProduto()});
+  $$('#ppCorpo [name=ppop]').forEach(r=>r.onchange=()=>{pp.o=+r.value;const o=optOf(p,pp.o);if(o.img&&fotos.includes(o.img))pp.f=fotos.indexOf(o.img);renderProduto();$(`#ppCorpo [name=ppop][value="${pp.o}"]`).focus()});
+  $$('#ppCorpo [data-pq]').forEach(b=>b.onclick=()=>{pp.q=Math.max(1,pp.q+ +b.dataset.pq);renderProduto();const nb=$(`#ppCorpo [data-pq="${b.dataset.pq}"]`);nb&&!nb.disabled&&nb.focus()});
+  $('#ppAdd').onclick=e=>{adicionar(pp.id,pp.o,pp.q);fechar();pular()};
+}
+
+/* ---------- catálogo ---------- */
+let filtro=store.get('redencao-cat','tudo'),termo='';
+function renderCats(){
+  const cont=id=>PRODUTOS.filter(p=>p.cat===id).length;
+  $('#cats').innerHTML=[`<button class="cat" data-c="tudo" aria-pressed="${filtro==='tudo'}">Tudo <small>${PRODUTOS.length}</small></button>`,...CATS.map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="${filtro===c.id}">${c.nome} <small>${cont(c.id)}</small></button>`)].join('');
+  $$('#cats .cat').forEach(b=>b.onclick=()=>{filtro=b.dataset.c;store.set('redencao-cat',filtro);renderCats();renderLista();const top=$('#catalogo .filtros').getBoundingClientRect().top;if(top<0||top>200)$('#lista').scrollIntoView({behavior:'smooth'});});
+}
+function card(p){
+  const temOp=!!p.opts;
+  return `<article class="prod" tabindex="0" data-id="${p.id}" aria-label="${esc(p.nome)}">
+    <div class="foto ${p.cut?'cut':''}"><img src="${src(p.img)}" alt="${esc(p.nome)}" loading="lazy" width="520" height="520">
+      ${p.destaque?'<span class="tag">Mais pedido</span>':''}
+      <button class="add" data-add="${p.id}" aria-label="${temOp?'Escolher opções de ':'Adicionar '}${esc(p.nome)}">${ico(temOp?'seta':'mais')}<span class="rot">${temOp?'Escolher':(p.price==null?'Orçar':'Adicionar')}</span></button>
+    </div>
+    <h4>${esc(p.nome)}</h4>${precoTxt(p)}
+  </article>`;
+}
+function renderLista(){
+  const t=norm(termo.trim());let lista=PRODUTOS.filter(p=>(filtro==='tudo'||p.cat===filtro)&&(!t||t.split(/\s+/).every(w=>norm(p.nome+' '+p.desc+' '+(CATS.find(c=>c.id===p.cat).nome)+' '+(p.opts?p.opts.itens.map(o=>o.l).join(' '):'')).includes(w))));
+  let h='';
+  if(!lista.length)h=`<div class="nada"><strong>Nada com “${esc(termo)}”</strong>Tenta outra palavra, ou pergunta direto pra equipe: <a href="#" data-zap="Olá, Redenção! Vim pelo site e estou procurando: ${esc(termo)}">chamar no WhatsApp</a>.</div>`;
+  else if(filtro==='tudo'&&!t){CATS.forEach(c=>{const l=lista.filter(p=>p.cat===c.id);if(l.length)h+=`<div class="grupo"><h3>${c.nome}<small>${l.length} ${l.length>1?'itens':'item'}</small></h3><div class="grade">${l.map(card).join('')}</div></div>`})}
+  else h=`<div class="grupo"><div class="grade">${lista.map(card).join('')}</div></div>`;
+  $('#lista').innerHTML=h;ligarZap($('#lista'));
+}
+$('#lista').addEventListener('click',e=>{
+  const add=e.target.closest('[data-add]');const pr=e.target.closest('.prod');
+  if(add){e.stopPropagation();const p=P[add.dataset.add];if(p.opts){abrirProduto(p.id);return}
+    adicionar(p.id,0,1,add.closest('.foto'));add.classList.add('ok');add.innerHTML=ico('check')+'<span class="rot">Na sacola</span>';setTimeout(()=>{add.classList.remove('ok');add.innerHTML=ico('mais')+`<span class="rot">${p.price==null?'Orçar':'Adicionar'}</span>`},1600);return}
+  if(pr)abrirProduto(pr.dataset.id);
+});
+$('#lista').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('prod')){e.preventDefault();abrirProduto(e.target.dataset.id)}});
+let bt;$('#busca').addEventListener('input',e=>{clearTimeout(bt);bt=setTimeout(()=>{termo=e.target.value;if(termo&&filtro!=='tudo'){filtro='tudo';renderCats()}renderLista()},140)});
+
+/* ---------- sacola render ---------- */
+let etapa='itens';const dados=store.get('redencao-dados',{nome:'',receber:'retirar',cep:'',cidade:'',pag:'Pix',obs:''});
+function renderSacola(){
+  const corpo=$('#sacCorpo'),pe=$('#sacPe');
+  if(!sacola.length){corpo.innerHTML=`<div class="sac-vazia"><strong>Sacola vazia</strong>Escolhe os instrumentos no catálogo ou monta a bateria inteira de uma vez.<br><a class="btn btn-ouro" href="#catalogo" data-fechar-link style="background:var(--carvao);color:#fff;box-shadow:none">Ir pro catálogo</a></div>`;pe.innerHTML='';corpo.querySelector('[data-fechar-link]').onclick=()=>fechar(true);return}
+  const consulta=sacola.filter(i=>precoDe(P[i.id],i.o)==null).length;
+  if(etapa==='itens'){
+    corpo.innerHTML=sacola.map(i=>{const p=P[i.id],o=optOf(p,i.o),v=precoDe(p,i.o),im=imgDe(p,i.o);return `<div class="item">
+      <div class="th ${isCut(im)?'cut':''}"><img src="${src(im)}" alt=""></div>
+      <div><h4>${esc(p.nome)}</h4>${o?`<div class="op">${esc(p.opts.nome)}: ${esc(o.l)}</div>`:''}<div class="pr num ${v==null?'consulta':''}">${v==null?'Sob consulta':brl2(v*i.q)}</div>
+      <div class="passo"><button data-q="-1" data-k="${i.k}" aria-label="Menos" ${i.q<=1?'disabled':''}>${ico('menos')}</button><output class="num">${i.q}</output><button data-q="1" data-k="${i.k}" aria-label="Mais">${ico('mais')}</button></div></div>
+      <button class="remover" data-rm="${i.k}" aria-label="Remover ${esc(p.nome)}">${ico('lixo')}</button></div>`}).join('');
+    pe.innerHTML=`<div class="linha-tot"><span>${contar()} ${contar()>1?'itens':'item'}</span><strong class="num">${brl2(somar())}</strong></div>
+      <p class="aviso">${consulta?`${consulta} ${consulta>1?'itens sob consulta entram':'item sob consulta entra'} no pedido e a equipe confirma o valor. `:''}Frete e parcelamento combinados no WhatsApp.</p>
+      <button class="btn btn-ouro" id="irDados" style="background:var(--carvao);color:#fff;box-shadow:none">Continuar ${ico('seta')}</button>`;
+    corpo.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const it=sacola.find(i=>i.k===b.dataset.k);it.q=Math.max(1,it.q+ +b.dataset.q);salvar();const nb=$(`#sacCorpo [data-q="${b.dataset.q}"][data-k="${CSS.escape(b.dataset.k)}"]`);nb&&!nb.disabled&&nb.focus()});
+    corpo.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{sacola=sacola.filter(i=>i.k!==b.dataset.rm);salvar()});
+    $('#irDados').onclick=()=>{etapa='dados';renderSacola();corpo.scrollTop=0;setTimeout(()=>$('#fNome').focus(),50)};
+  }else{
+    corpo.innerHTML=`<form class="form" id="form" novalidate>
+      <div class="campo"><label for="fNome">Seu nome</label><input id="fNome" autocomplete="name" value="${esc(dados.nome)}" placeholder="Como a equipe te chama"><p class="erro" id="eNome">Coloca seu nome pra equipe saber com quem fala.</p></div>
+      <fieldset class="campo"><legend>Como quer receber</legend><div class="opcoes">
+        <label><input type="radio" name="receber" value="retirar" ${dados.receber==='retirar'?'checked':''}><span>Retirar na loja</span></label>
+        <label><input type="radio" name="receber" value="entrega" ${dados.receber==='entrega'?'checked':''}><span>Receber em casa</span></label></div></fieldset>
+      <div class="campo duas" id="fEntrega" ${dados.receber==='entrega'?'':'hidden'}><div><label for="fCep">CEP</label><input id="fCep" inputmode="numeric" autocomplete="postal-code" maxlength="9" value="${esc(dados.cep)}" placeholder="00000-000"></div><div><label for="fCidade">Cidade / bairro</label><input id="fCidade" autocomplete="address-level2" value="${esc(dados.cidade)}" placeholder="Ex.: Guarulhos"></div></div>
+      <fieldset class="campo"><legend>Como pretende pagar</legend><div class="opcoes">
+        ${['Pix','Cartão de crédito','Cartão de débito','Dinheiro'].map(x=>`<label><input type="radio" name="pag" value="${x}" ${dados.pag===x?'checked':''}><span>${x}</span></label>`).join('')}</div></fieldset>
+      <div class="campo"><label for="fObs">Alguma observação? <span style="font-weight:500;color:var(--carvao-2)">(opcional)</span></label><textarea id="fObs" rows="3" placeholder="Cor do talabarte, medida da pele, nome do bloco…">${esc(dados.obs)}</textarea></div>
+      <button type="button" class="voltar" id="voltarItens">${ico('volta')}Voltar pros itens</button>
+    </form>`;
+    pe.innerHTML=`<div class="linha-tot"><span>${contar()} ${contar()>1?'itens':'item'}</span><strong class="num">${brl2(somar())}</strong></div>
+      <p class="aviso">O pedido abre no WhatsApp da Redenção com tudo escrito. É só enviar.</p>
+      <a class="btn btn-zap" id="enviar" target="_blank" rel="noopener" href="#">${ico('zap','i f')}Enviar pedido no WhatsApp</a>`;
+    const ler=()=>{dados.nome=$('#fNome').value.trim();dados.receber=$('[name=receber]:checked').value;dados.cep=$('#fCep').value.trim();dados.cidade=$('#fCidade').value.trim();dados.pag=$('[name=pag]:checked').value;dados.obs=$('#fObs').value.trim();store.set('redencao-dados',dados)};
+    $$('[name=receber]').forEach(r=>r.onchange=()=>{$('#fEntrega').hidden=r.value!=='entrega';ler();atualizaLink()});
+    $('#fCep').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v};
+    const atualizaLink=()=>{$('#enviar').href=`https://wa.me/${ZAP}?text=${encodeURIComponent(mensagem())}`};atualizaLink();
+    $('#form').oninput=()=>{ler();atualizaLink();if(dados.nome.length>1){$('#fNome').setAttribute('aria-invalid','false');$('#eNome').classList.remove('on')}};$('#voltarItens').onclick=()=>{ler();etapa='itens';renderSacola()};
+    $('#enviar').onclick=e=>{ler();atualizaLink();const ok=dados.nome.length>1;$('#fNome').setAttribute('aria-invalid',!ok);$('#eNome').classList.toggle('on',!ok);if(!ok){e.preventDefault();$('#fNome').focus();return}
+      window.dataLayer=window.dataLayer||[];dataLayer.push({event:'pedido_whatsapp',value:somar(),currency:'BRL',itens:contar()});};
+  }
+}
+function mensagem(){
+  const linhas=sacola.map(i=>{const p=P[i.id],o=optOf(p,i.o),v=precoDe(p,i.o);return `• ${i.q}x ${p.nome}${o?` (${o.l})`:''} — ${v==null?'sob consulta':brl2(v*i.q)}`});
+  const cons=sacola.filter(i=>precoDe(P[i.id],i.o)==null).length;
+  let m=`Olá, Redenção! Vim pelo site e quero fazer este pedido:\n\n${linhas.join('\n')}\n\n*Total: ${brl2(somar())}*`;
+  if(cons)m+=`\n(${cons} ${cons>1?'itens':'item'} sob consulta: aguardo o valor)`;
+  m+=`\n\n*Nome:* ${dados.nome}\n*Receber:* ${dados.receber==='retirar'?'Retirar na loja':'Entrega'+(dados.cep||dados.cidade?` · ${[dados.cep,dados.cidade].filter(Boolean).join(' · ')}`:'')}\n*Pagamento:* ${dados.pag}`;
+  if(dados.obs)m+=`\n*Obs.:* ${dados.obs}`;
+  return m;
+}
+
+/* ---------- monte sua bateria ---------- */
+const PRESETS={pequeno:{surdo1:1,surdo3:1,caixa:4,repinique:1,tamborim:3,chocalho:2,agogo:0,cuica:0},medio:{surdo1:2,surdo3:2,caixa:10,repinique:3,tamborim:8,chocalho:3,agogo:1,cuica:1},escola:{surdo1:4,surdo3:6,caixa:28,repinique:8,tamborim:20,chocalho:8,agogo:2,cuica:4},zerar:{}};
+const bat=store.get('redencao-bateria',{q:{},m:{}});
+function renderNaipes(){
+  $('#naipes').innerHTML=NAIPES.map(n=>{const q=bat.q[n.id]||0,mid=bat.m[n.id]||n.modelos[0],p=P[mid],v=precoDe(p,0);
+    return `<div class="naipe ${q?'ativo':''}" data-n="${n.id}">
+      <div class="ft"><img src="assets/cut/${n.cut}.webp" alt="" loading="lazy"></div>
+      <div class="nm"><h3>${n.nome}</h3><div class="sel"><label class="sr" for="m-${n.id}">Modelo de ${n.nome}</label><select id="m-${n.id}" data-m="${n.id}">${n.modelos.map(id=>`<option value="${id}" ${id===mid?'selected':''}>${esc(P[id].nome)} · ${P[id].price==null?'sob consulta':brl(P[id].price)}</option>`).join('')}</select></div></div>
+      <div class="passo"><button data-nq="-1" aria-label="Menos ${n.nome}" ${q<=0?'disabled':''}>${ico('menos')}</button><output class="num" aria-label="Quantidade de ${n.nome}">${q}</output><button data-nq="1" aria-label="Mais ${n.nome}">${ico('mais')}</button></div>
+      <div class="tot num">${q?(v==null?'Consultar':brl(v*q)):'—'}<small>${q&&v!=null?brl(v)+' cada':'&nbsp;'}</small></div>
+    </div>`}).join('');
+  $$('#naipes [data-nq]').forEach(b=>b.onclick=()=>{const id=b.closest('.naipe').dataset.n;bat.q[id]=Math.max(0,Math.min(200,(bat.q[id]||0)+ +b.dataset.nq));marcarPreset(null);salvarBat();renderNaipes();const nb=$(`.naipe[data-n="${id}"] [data-nq="${b.dataset.nq}"]`);nb&&!nb.disabled?nb.focus():$(`.naipe[data-n="${id}"] [data-nq="1"]`).focus()});
+  $$('#naipes [data-m]').forEach(s=>s.onchange=()=>{bat.m[s.dataset.m]=s.value;salvarBat();renderNaipes();$('#m-'+s.dataset.m).focus()});
+  renderResumo();
+}
+function itensBateria(){
+  const acc={};const com=$('#comAcess').checked;
+  const add=(id,q)=>{if(!q)return;acc[id]=(acc[id]||0)+q};
+  NAIPES.forEach(n=>{const q=bat.q[n.id]||0;if(!q)return;add(bat.m[n.id]||n.modelos[0],q);if(com)n.acess.forEach(([id,k])=>add(id,q*k))});
+  return Object.entries(acc).map(([id,q])=>({id,q}));
+}
+function renderResumo(){
+  const it=itensBateria();const tot=it.reduce((a,i)=>a+(precoDe(P[i.id],0)??0)*i.q,0);const cons=it.filter(i=>P[i.id].price==null).length;
+  const rit=NAIPES.reduce((a,n)=>a+(bat.q[n.id]||0),0);
+  $('#resumoLista').innerHTML=it.length?it.map(i=>{const v=precoDe(P[i.id],0);return `<div><span>${i.q}x ${esc(P[i.id].nome)}</span><span>${v==null?'consultar':brl(v*i.q)}</span></div>`}).join(''):'<p class="vazio">Escolhe a quantidade em cada naipe ou toca numa sugestão aí em cima.</p>';
+  $('#resumoTotal').textContent=brl2(tot);
+  $('#resumoObs').textContent=it.length?`${rit} ${rit>1?'ritmistas':'ritmista'}${cons?` · ${cons} ${cons>1?'itens':'item'} sob consulta`:''}`:'';
+  $('#levarBateria').disabled=!it.length;
+  $('#miniTot').textContent=brl2(tot);$('#miniTxt').textContent=`${rit} ${rit===1?'ritmista':'ritmistas'}${cons?' · '+cons+' a orçar':''}`;$('#mini').classList.toggle('off',!it.length);
+}
+function salvarBat(){store.set('redencao-bateria',bat)}
+function marcarPreset(k){$$('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.preset===k&&k!=='zerar'))}
+$$('[data-preset]').forEach(b=>b.onclick=()=>{bat.q={...PRESETS[b.dataset.preset]};marcarPreset(b.dataset.preset);salvarBat();renderNaipes()});
+$('#comAcess').onchange=renderResumo;
+$('#levarBateria').onclick=e=>{const it=itensBateria();it.forEach(i=>{const k=i.id+'|0';const ex=sacola.find(s=>s.k===k);if(ex)ex.q+=i.q;else sacola.push({k,id:i.id,o:0,q:i.q})});salvar();voar(e.currentTarget,'w45');toast(`Bateria na sacola: ${it.reduce((a,i)=>a+i.q,0)} itens`)};
+
+/* ---------- palco do hero ---------- */
+const PALCO=[
+  {id:'surdo-22',cut:'c45',w:47,l:25,b:30,d:0,pt:'-3%',z:1},
+  {id:'agogo-4',cut:'c47',w:29,l:69,b:43,d:4,pt:'-6%',z:2,r:6},
+  {id:'caixa-mala',cut:'c46',w:41,l:1,b:7,d:1,pt:'4%',z:3},
+  {id:'cuica-inox',cut:'c11',w:36,l:61,b:5,d:3,pt:'8%',z:3},
+  {id:'tamb-abs',cut:'c18',w:25,l:37,b:1,d:2,pt:'-12%',z:4}
+];
+function renderPalco(){
+  const pal=$('#palco');pal.insertAdjacentHTML('beforeend',PALCO.map(x=>{const p=P[x.id];return `<div class="peca" style="--d:${x.d};--z:${x.z};--r:${x.r||0}deg;width:${x.w}%;left:${x.l}%;bottom:${x.b}%">
+    <img src="assets/cut/${x.cut}.webp" alt="${esc(p.nome)}" ${x.d>1?'loading="lazy"':''}>
+    <button class="pino" style="--d:${x.d};--pt:${x.pt};rotate:${-(x.r||0)}deg" data-pino="${x.id}" aria-label="Adicionar ${esc(p.nome)} à sacola"><span><b>${esc(p.nome.replace(/ \d.*$/,''))}</b> · <span class="pr num">${brl(p.price)}</span></span><span class="mais">${ico('mais')}</span></button>
+  </div>`}).join(''));
+  $('#vitrine').innerHTML=PALCO.map(x=>{const p=P[x.id];return `<button class="vit" data-pino="${x.id}" aria-label="Adicionar ${esc(p.nome)} à sacola"><img src="assets/cut/${x.cut}.webp" alt=""><span><b>${esc(p.nome.replace(/ \d.*$/,''))}</b><span class="pr num">${brl(p.price)}</span></span><span class="mais">${ico('mais')}</span></button>`}).join('');
+  $$('[data-pino]').forEach(b=>b.onclick=()=>{const p=P[b.dataset.pino];if(p.opts){abrirProduto(p.id);return}adicionar(p.id,0,1,b)});
+  if(matchMedia('(hover:hover)').matches){pal.addEventListener('mousemove',e=>{const r=pal.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;$$('.peca').forEach((pc,i)=>pc.style.translate=`${x*(i%2?-14:18)}px 0`)})}
+}
+
+/* ---------- horário ---------- */
+const HORAS=[null,[9,18],[9,18],[9,18],[9,18],[9,18],[9,15]];
+const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+function agoraSP(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>f.find(x=>x.type===t).value;return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:(+g('hour')%24)+ +g('minute')/60}}
+function renderHorario(){
+  const {d,h}=agoraSP();const hj=HORAS[d];const aberto=hj&&h>=hj[0]&&h<hj[1];
+  let txt;if(aberto)txt=`Aberto agora · fecha às ${hj[1]}h`;else{let k=d,dd=0;if(hj&&h<hj[0]){txt=`Fechado agora · abre às ${hj[0]}h`}else{do{k=(k+1)%7;dd++}while(!HORAS[k]);txt=`Fechado agora · abre ${dd===1?'amanhã':DIAS[k].toLowerCase()} às ${HORAS[k][0]}h`}}
+  $$('[data-status]').forEach(s=>{s.className='status '+(aberto?'aberto':'fechado');s.querySelector('span').textContent=txt});
+  $('#horas tbody').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'hoje':''}"><td>${DIAS[i]}${i===d?' · hoje':''}</td><td>${HORAS[i]?`${HORAS[i][0]}h às ${HORAS[i][1]}h`:'Fechado'}</td></tr>`).join('');
+}
+
+/* ---------- avaliações ---------- */
+const AV_A=[["Airton J.", "Loja excelente! Muita variedade, preço justo. O atendimento do Accacio é simplesmente de outro mundo, sensacional!!!"], ["Amanda T.", "Loja muito boa com variedade e preços ótimos. Parabéns especial ao vendedor Moacir que entende muito dos instrumentos, é sempre solicito e tem um atendimento incrível!"], ["Rodrigo C.", "Melhor loja de instrumentos de São Paulo! É a primeira opção da minha bateria universitária e minha pessoal. O atendimento é ótimo, procure pelo Accacio."], ["Karen M.", "Fiz pedido via WhatsApp, precisava de um instrumento com certa urgência, Edilei me atendeu muito bem, prestativo e atencioso. Recebi a entrega via uber. Atendimento nota 10."], ["Felipe D.", "Experiência ótima, o vendedor Accacio me impressionou com a disposição, cordialidade e atendimento impecavel eu diria. Maximo respeito ao vendedor e a empresa, agradeço pelo trabalho!"], ["Bruno L.", "Todas as vezes que fui, encontrei o que precisava e fui bem atendido. Funcionários super prestativos e que sempre negociam com a gente num pagamento à vista. Galera muito simpática!"], ["Louren M.", "Muitos anos comprando lá, e acho super profissionais os atendentes, o gerente. E os preços acessíveis. Super gentis. Super Recomendo."], ["Dayane A.", "Realizei uma compra de repinique com o Edgley, muito prestativo e rápido. Indico muito!"]], AV_B=[["Daniel", "Tem muita opção de instrumento na rua, mas só na Redenção Instrumentos tem quem entende da coisa e vai te ajudar a escolher a melhor opção sem querer te dilubriar! Recomendo sempre essa loja! Amam oque fazem, parabéns"], ["Davidson M.", "Atendimento sempre perfeito vendedor Acácio principalmente sempre buscando atender e tirar todas as dúvidas e necessidades."], ["David A.", "Excelentes produtos e atendimento de primeira. O B.C. Vamos Que Tô de Paraty/RJ só faz compra lá com nosso amigo Ronaldo."], ["Jule", "Universo Redenção, quem ama música e batuque tem que ir. Não demore para investir nos instrumentos."], ["Andres A.", "Atendimento sensacional do primeiro momento. Acácio simplesmente fera, atendimento fora de série!"], ["Neiva", "Trato especial e personalizado. Instrumentos de primeira qualidade. Obrigada a Ronaldo e Junior. Nossos pandeiros são show."], ["Pedro J.", "Loja do músico para o músico, com bons preços, ótimo atendimento e estoque muito variado, com todo tipo de novos e usados."], ["Adilson F.", "A melhor loja! Pronto atendimento bom preço em tudo! E o mais importante a simplicidade e simpatia dos seus colaboradores. Top demais!"]];
+function renderDepo(){const est='<span class="est" aria-label="5 estrelas">'+'<svg class="i f"><use href="#i-estrela"/></svg>'.repeat(5)+'</span>';
+  const card=([n,t])=>`<figure class="av">${est}<p>“${esc(t)}”</p><footer><span class="ini" aria-hidden="true">${esc(n[0].toUpperCase())}</span><span><b>${esc(n)}</b><span>Avaliação no Google</span></span></footer></figure>`;
+  const fila=(l,inv)=>`<div class="fila ${inv?'inv':''}">${l.map(card).join('')}${l.map(card).join('').replace(/<figure class="av">/g,'<figure class="av" aria-hidden="true">')}</div>`;
+  $('#depo').innerHTML=fila(AV_A,false)+fila(AV_B,true);}
+/* ---------- utilidades ---------- */
+function ligarZap(root=document){root.querySelectorAll('[data-zap]').forEach(a=>{a.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(a.dataset.zap)}`;a.target='_blank';a.rel='noopener'})}
+const topo=$('#topo');const onScroll=()=>topo.classList.toggle('solid',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$('#ano').textContent=new Date().getFullYear();
+var noMontar=false;new IntersectionObserver(es=>{noMontar=es[0].isIntersecting;renderContagem()},{rootMargin:'-30% 0px -30% 0px'}).observe($('#naipes'));
+$('#busca').addEventListener('input',e=>e.target.closest('.busca').classList.toggle('cheia',!!e.target.value));
+
+renderPalco();renderDepo();renderCats();renderLista();renderNaipes();renderContagem();renderHorario();ligarZap();setInterval(renderHorario,60000);
+$$('.rev').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
