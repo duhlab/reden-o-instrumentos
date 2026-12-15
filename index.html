@@ -698,7 +698,7 @@ fieldset{border:0;min-width:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="t" id="toastTxt"></span><button id="toastBtn">Ver sacola</button></div>
 
-<script src="assets/produtos.js"></script>
+<script src="assets/produtos.js?v=f43edda8"></script>
 <script>
 document.documentElement.classList.add('js');
 const ZAP='5511980620357';
@@ -993,6 +993,7 @@ const PALCO=[
   {id:'tamb-abs',rot:'Tamborim',cut:'c18',w:25,l:37,b:1,d:2,pt:'-12%',z:4}
 ];
 function renderPalco(){
+  for(let i=PALCO.length-1;i>=0;i--)if(!P[PALCO[i].id])PALCO.splice(i,1);
   const pal=$('#palco');pal.insertAdjacentHTML('beforeend',PALCO.map(x=>{const p=P[x.id];return `<div class="peca" style="--d:${x.d};--z:${x.z};--r:${x.r||0}deg;width:${x.w}%;left:${x.l}%;bottom:${x.b}%">
     <img src="assets/cut/${x.cut}.webp" alt="${esc(p.nome)}" ${x.d>1?'loading="lazy"':''}>
     <button class="pino" style="--d:${x.d};--pt:${x.pt};rotate:${-(x.r||0)}deg" data-pino="${x.id}" data-o="${x.o||0}" aria-label="Adicionar ${esc(p.nome)} à sacola"><span><b>${esc(x.rot||p.nome.replace(/ (\d|·|Aço|de |4 ).*$/,''))}</b> · <span class="pr num">${brl(precoDe(p,x.o||0))}</span></span><span class="mais">${ico('mais')}</span></button>
