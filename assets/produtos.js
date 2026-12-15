@@ -20,10 +20,25 @@ window.CATS = [
 
 window.PRODUTOS = [
   /* SURDOS — aro tipo bola, porca latão, alumínio, 50 cm */
-  { id: 'surdo-cn', cat: 'surdos', nome: 'Surdo de Alumínio · Couro e Nylon', desc: 'Alumínio, 50 cm de altura, aro tipo bola, uma pele de couro e uma de nylon, porcas em latão. O 28" vem com as duas peles de couro e porcas altas.', price: 450, img: 'surdo-cn-22', fotos: ['surdo-cn-18', 'surdo-cn-20', 'surdo-cn-22', 'surdo-cn-24', 'surdo-cn-26', 'surdo-cn-28'], destaque: true,
-    opts: { nome: 'Medida', itens: [{ l: '16" · 6 afinações', price: 450 }, { l: '18" · 8 afinações', price: 600, img: 'surdo-cn-18' }, { l: '20" · 8 afinações', price: 630, img: 'surdo-cn-20' }, { l: '22" · 10 afinações', price: 690, img: 'surdo-cn-22' }, { l: '24" · 10 afinações', price: 760, img: 'surdo-cn-24' }, { l: '26" · 10 afinações', price: 800, img: 'surdo-cn-26' }, { l: '28" · 12 afinações · 2 couros', price: 1050, img: 'surdo-cn-28' }] } },
-  { id: 'surdo-nn', cat: 'surdos', nome: 'Surdo de Alumínio · Nylon e Nylon', desc: 'Alumínio, 50 cm de altura, aro tipo bola, as duas peles de nylon, porcas em latão.', price: 410, img: 'surdo-nn-16', ilustrativa: true,
-    opts: { nome: 'Medida', itens: [{ l: '16" · 6 afinações', price: 410 }, { l: '18" · 8 afinações', price: 550 }, { l: '20" · 8 afinações', price: 570 }, { l: '22" · 10 afinações', price: 620 }, { l: '24" · 10 afinações', price: 680 }, { l: '26" · 10 afinações', price: 710 }] } },
+  { id: "surdo-cn", cat: "surdos", nome: "Surdo Couro e Nylon", desc: "", price: 450, img: "surdo-cn-22", destaque: true,
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "surdo-cn-16", l: "16\"", n: "Surdo 16\" Alumínio · Couro e Nylon", price: 450, d: "Surdo 16\" x 50 cm em alumínio, 6 afinações, aro tipo bola, uma pele de couro e uma de nylon, porcas em latão.", f: "SURDO 16\"X 50CM EM ALUMINIO - 06 AF. COURO E NYLON", ilus: true },
+      { sid: "surdo-cn-18", l: "18\"", n: "Surdo 18\" Alumínio · Couro e Nylon", price: 600, d: "Surdo 18\" x 50 cm em alumínio, 8 afinações, aro tipo bola, uma pele de couro e uma de nylon, porcas em latão.", f: "SURDO 18\"X 50CM EM ALUMINIO - 08 AF. COURO E NYLON", img: "surdo-cn-18" },
+      { sid: "surdo-cn-20", l: "20\"", n: "Surdo 20\" Alumínio · Couro e Nylon", price: 630, d: "Surdo 20\" x 50 cm em alumínio, 8 afinações, aro tipo bola, uma pele de couro e uma de nylon, porcas em latão.", f: "SURDO 20\"X 50CM EM ALUMINIO - 08 AF. COURO E NYLON", img: "surdo-cn-20" },
+      { sid: "surdo-cn-22", l: "22\"", n: "Surdo 22\" Alumínio · Couro e Nylon", price: 690, d: "Surdo 22\" x 50 cm em alumínio, 10 afinações, aro tipo bola, uma pele de couro e uma de nylon, porcas em latão.", f: "SURDO 22\"X 50CM EM ALUMINIO - 10 AF. COURO E NYLON", img: "surdo-cn-22" },
+      { sid: "surdo-cn-24", l: "24\"", n: "Surdo 24\" Alumínio · Couro e Nylon", price: 760, d: "Surdo 24\" x 50 cm em alumínio, 10 afinações, aro tipo bola, uma pele de couro e uma de nylon, porcas em latão.", f: "SURDO 24\"X 50CM EM ALUMINIO - 10 AF. COURO E NYLON", img: "surdo-cn-24" },
+      { sid: "surdo-cn-26", l: "26\"", n: "Surdo 26\" Alumínio · Couro e Nylon", price: 800, d: "Surdo 26\" x 50 cm em alumínio, 10 afinações, aro tipo bola, uma pele de couro e uma de nylon, porcas em latão.", f: "SURDO 26\"X 50CM EM ALUMINIO - 10 AF. COURO E NYLON", img: "surdo-cn-26" },
+      { sid: "surdo-cn-28", l: "28\"", n: "Surdo 28\" Alumínio · 2 Couros", price: 1050, d: "Surdo 28\" x 50 cm em alumínio, 12 afinações, aro tipo bola, as duas peles de couro, porcas altas em latão.", f: "SURDO 28\"X 50CM EM ALUMINIO - 12 AF. 2 COUROS", img: "surdo-cn-28" }
+    ] } },
+  { id: "surdo-nn", cat: "surdos", nome: "Surdo Nylon e Nylon", desc: "", price: 410, img: "surdo-nn-16",
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "surdo-nn-16", l: "16\"", n: "Surdo 16\" Alumínio · Nylon e Nylon", price: 410, d: "Surdo 16\" x 50 cm em alumínio, 6 afinações, aro tipo bola, as duas peles de nylon, porcas em latão.", f: "SURDO 16\"X 50CM EM ALUMINIO - 06 AF. NYLON E NYLON", img: "surdo-nn-16" },
+      { sid: "surdo-nn-18", l: "18\"", n: "Surdo 18\" Alumínio · Nylon e Nylon", price: 550, d: "Surdo 18\" x 50 cm em alumínio, 8 afinações, aro tipo bola, as duas peles de nylon, porcas em latão.", f: "SURDO 18\"X 50CM EM ALUMINIO - 08 AF. NYLON E NYLON", ilus: true },
+      { sid: "surdo-nn-20", l: "20\"", n: "Surdo 20\" Alumínio · Nylon e Nylon", price: 570, d: "Surdo 20\" x 50 cm em alumínio, 8 afinações, aro tipo bola, as duas peles de nylon, porcas em latão.", f: "SURDO 20\"X 50CM EM ALUMINIO - 08 AF. NYLON E NYLON", ilus: true },
+      { sid: "surdo-nn-22", l: "22\"", n: "Surdo 22\" Alumínio · Nylon e Nylon", price: 620, d: "Surdo 22\" x 50 cm em alumínio, 10 afinações, aro tipo bola, as duas peles de nylon, porcas em latão.", f: "SURDO 22\"X 50CM EM ALUMINIO - 10 AF. NYLON E NYLON", ilus: true },
+      { sid: "surdo-nn-24", l: "24\"", n: "Surdo 24\" Alumínio · Nylon e Nylon", price: 680, d: "Surdo 24\" x 50 cm em alumínio, 10 afinações, aro tipo bola, as duas peles de nylon, porcas em latão.", f: "SURDO 24\"X 50CM EM ALUMINIO - 10 AF. NYLON E NYLON", ilus: true },
+      { sid: "surdo-nn-26", l: "26\"", n: "Surdo 26\" Alumínio · Nylon e Nylon", price: 710, d: "Surdo 26\" x 50 cm em alumínio, 10 afinações, aro tipo bola, as duas peles de nylon, porcas em latão.", f: "SURDO 26\"X 50CM EM ALUMINIO - 10 AF. NYLON E NYLON", ilus: true }
+    ] } },
 
   /* CAIXAS — aro tipo bola, pele leitosa, porca latão */
   { id: 'caixa-mala', cat: 'caixas', nome: 'Caixa Malacacheta 12"x20 cm', desc: 'Aro tipo bola, pele leitosa, porcas em latão, 6 linhas de bordão, terminal especial e puxador especial.', price: 260, img: 'w46', destaque: true },
@@ -36,16 +51,26 @@ window.PRODUTOS = [
   /* REPINIQUES — aro tipo bola, pele leitosa, porca latão */
   { id: 'repi-12', cat: 'repiniques', nome: 'Repinique 12"x30 cm', desc: 'Aro tipo bola, pele leitosa, 8 afinações, porcas em latão.', price: 260, img: 'w27', destaque: true },
   { id: 'repi-10', cat: 'repiniques', nome: 'Repinique 10"x30 cm', desc: 'Aro tipo bola, pele leitosa, 6 afinações, porcas em latão.', price: 230, img: 'p05-027', cut: true },
-  { id: 'bacurinha', cat: 'repiniques', nome: 'Repinique Bacurinha', desc: 'Aro tipo bola, pele leitosa, porcas em latão. 30 cm de altura.', price: 200, img: 'p05-026', cut: true,
-    opts: { nome: 'Medida', itens: [{ l: '6"x30 cm' }, { l: '8"x30 cm' }] } },
-  { id: 'repi-mor', cat: 'repiniques', nome: 'Repinique Mor', desc: 'Aro tipo bola, pele leitosa, 6 afinações, porcas em latão, 50 cm de altura.', price: 390, img: 'p05-028', cut: true,
-    opts: { nome: 'Medida', itens: [{ l: '14"x50 cm', price: 390, img: 'p05-028' }, { l: '16"x50 cm', price: 410, img: 'p05-029' }, { l: '18"x50 cm', price: 550 }] } },
+  { id: "bacurinha", cat: "repiniques", nome: "Repinique Bacurinha", desc: "", price: 200, img: "p05-026",
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "bacurinha-6", l: "6\"", n: "Repinique Bacurinha 6\"x30 cm", price: 200, d: "Repinique 6\"x30 cm (bacurinha), 4 afinações, aro tipo bola.", f: "REPINIQUE 06\"X30CM (BACURINHA) 04 AF." },
+      { sid: "bacurinha-8", l: "8\"", n: "Repinique Bacurinha 8\"x30 cm", price: 200, d: "Repinique 8\"x30 cm (bacurinha), 4 afinações, aro tipo bola.", f: "REPINIQUE 08\"X30CM (BACURINHA) 04 AF." }
+    ] } },
+  { id: "repi-mor", cat: "repiniques", nome: "Repinique Mor", desc: "", price: 390, img: "p05-028",
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "repi-mor-14", l: "14\"", n: "Repinique Mor 14\"x50 cm", price: 390, img: "p05-028", d: "Repinique mor 14\"x50 cm com 6 afinações, aro tipo bola.", f: "REPINIQUE MOR 14\"X50 CM COM 06 AF." },
+      { sid: "repi-mor-16", l: "16\"", n: "Repinique Mor 16\"x50 cm", price: 410, img: "p05-029", d: "Repinique mor 16\"x50 cm com 6 afinações, aro tipo bola.", f: "REPINIQUE MOR 16\"X50 CM COM 06 AF." },
+      { sid: "repi-mor-18", l: "18\"", n: "Repinique Mor 18\"x50 cm", price: 550, ilus: true, d: "Repinique mor 18\"x50 cm com 6 afinações, aro tipo bola.", f: "REPINIQUE MOR 18\"X50 CM COM 06 AF." }
+    ] } },
 
   /* TAMBORINS E FRIGIDEIRA */
-  { id: 'tamb-color', cat: 'tamborins', nome: 'Tamborim Aço Inox Colorido 6 cm', desc: 'Aço inox colorido, 6 cm de altura, ganchos achatados.', price: 200, img: 'w39', fotos: ['w39', 'w20', 'w21', 'w22'], destaque: true,
-    opts: { nome: 'Cor', itens: [{ l: 'Preto', img: 'w39' }, { l: 'Vinho', img: 'w20' }, { l: 'Branco', img: 'w21' }, { l: 'Azul', img: 'w22' }] } },
-  { id: 'tamb-inox', cat: 'tamborins', nome: 'Tamborim Aço Inox', desc: 'Aço inox, ganchos achatados. Tem na versão alta, de 6 cm, e na baixa, de 5 cm.', price: 160, img: 'tamb-inox-6', fotos: ['tamb-inox-6', 'tamb-inox-5', 'w06'],
-    opts: { nome: 'Altura', itens: [{ l: 'Alto · 6 cm', img: 'tamb-inox-6' }, { l: 'Baixo · 5 cm', img: 'tamb-inox-5' }] } },
+  { id: 'tamb-color', cat: 'tamborins', nome: 'Tamborim Aço Inox Colorido 6 cm', desc: 'Aço inox colorido, 6 cm de altura, ganchos achatados. Cores: branco, preto, azul e vermelho, todas no mesmo valor.', price: 200, img: 'w39', fotos: ['w39', 'w20', 'w21', 'w22'], destaque: true,
+    opts: { nome: 'Cor', itens: [{ l: 'Preto', img: 'w39' }, { l: 'Vermelho', img: 'w20' }, { l: 'Branco', img: 'w21' }, { l: 'Azul', img: 'w22' }] } },
+  { id: "tamb-inox", cat: "tamborins", nome: "Tamborim Aço Inox", desc: "", price: 160, img: "tamb-inox-6", destaque: true,
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "tamb-inox-6", l: "6 cm", n: "Tamborim Aço Inox 6 cm", price: 160, img: "tamb-inox-6", d: "Tamborim em aço inox, aro de 6 cm de altura (alto).", f: "TAMBORIM AÇO INOX 06CM" },
+      { sid: "tamb-inox-5", l: "5 cm", n: "Tamborim Aço Inox 5 cm", price: 160, img: "tamb-inox-5", d: "Tamborim em aço inox, aro de 5 cm de altura (baixo).", f: "TAMBORIM AÇO INOX 05CM" }
+    ] } },
   { id: 'tamb-madeira', cat: 'tamborins', nome: 'Tamborim de Madeira', desc: 'Casco de madeira.', price: 126, img: 'p03-020', cut: true },
   { id: 'tamb-abs', cat: 'tamborins', nome: 'Tamborim ABS', desc: 'Casco em ABS, cores variadas. Bom pra começar e pra oficina.', price: 75, img: 'w18',
     opts: { nome: 'Cor', itens: [{ l: 'Verde' }, { l: 'Amarelo' }, { l: 'Azul' }, { l: 'Vermelho' }, { l: 'Branco' }, { l: 'Preto' }] } },
@@ -78,8 +103,12 @@ window.PRODUTOS = [
   { id: 'baq-caixa', cat: 'baquetas', nome: 'Baqueta de Caixa', desc: 'Baqueta de madeira para caixa.', price: 9.5, img: 'w34',
     opts: { nome: 'Quantidade', itens: [{ l: 'Par', price: 9.5 }, { l: 'Unidade', price: 4.75 }] } },
   { id: 'baq-bacurinha', cat: 'baquetas', nome: 'Par de Baquetas de Bacurinha', desc: 'Baqueta de nylon, o par.', price: 20, img: null },
-  { id: 'baq-repi', cat: 'baquetas', nome: 'Baqueta de Repinique', desc: 'Preço por unidade.', price: 7.5, img: 'w33',
-    opts: { nome: 'Modelo', itens: [{ l: 'Jatobá reta', price: 7.5 }, { l: 'Jatobá cônica', price: 13 }, { l: 'Marfim', price: 5 }] } },
+  { id: "baq-repi", cat: "baquetas", nome: "Baqueta para Repinique", desc: "", price: 7.5, img: "w33",
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "baq-repi-jatoba", l: "Jatobá", n: "Baqueta para Repinique Jatobá", price: 7.5, img: "w33", d: "Baqueta de repinique em jatobá.", f: "BAQUETA PARA REPINIQUE JATOBA" },
+      { sid: "baq-repi-conica", l: "Cônica", n: "Baqueta para Repinique Cônica Jatobá", price: 13, img: "w33", ilus: true, d: "Baqueta de repinique cônica em jatobá.", f: "BAQUETA PARA REPINIQUE CONICA JATOBA" },
+      { sid: "baq-repi-marfim", l: "Marfim", n: "Baqueta para Repinique Marfim", price: 5, img: "w33", ilus: true, d: "Baqueta de repinique marfim.", f: "BAQUETA PARA REPINIQUE MARFIM" }
+    ] } },
   { id: 'baq-tamb-simples', cat: 'baquetas', nome: 'Baqueta de Tamborim Simples', desc: 'Injetada, 3 pontas. Preço por unidade.', price: 10, img: null },
   { id: 'baq-tamb-esp', cat: 'baquetas', nome: 'Baqueta de Tamborim Especial', desc: 'Três pontas.', price: 26, img: 'w24' },
   { id: 'baq-tamb-reg', cat: 'baquetas', nome: 'Baqueta de Tamborim com Regulagem', desc: 'Três pontas, cabo anatômico com regulagem. Preço por unidade.', price: 35, img: 'w43' },
@@ -91,38 +120,70 @@ window.PRODUTOS = [
   { id: 'tala-caixa', cat: 'talabartes', nome: 'Talabarte de Caixa e Repinique', desc: 'Dente de coelho, 5 cm de largura, regulagem em fivela.', price: 20, img: 'w31', fotos: ['w31', 'w32'],
     opts: { nome: 'Cor', itens: [{ l: 'Preto' }, { l: 'Branco' }, { l: 'Vermelho' }, { l: 'Laranja' }, { l: 'Amarelo' }, { l: 'Azul' }, { l: 'Verde' }] } },
   { id: 'tala-2g', cat: 'talabartes', nome: 'Talabarte 2 Ganchos Dente de Coelho', desc: '5 cm de largura, dois ganchos dente de coelho.', price: 26, img: 'w17', fotos: ['w17', 'w30'] },
-  { id: 'tala-mosq', cat: 'talabartes', nome: 'Talabarte com Mosquetão Simples', desc: 'Mosquetão simples.', price: 18, img: null,
-    opts: { nome: 'Ganchos', itens: [{ l: '1 gancho' }, { l: '2 ganchos' }] } },
+  { id: "tala-mosq", cat: "talabartes", nome: "Talabarte Mosquete Simples", desc: "", price: 18, img: null,
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "tala-mosq-1", l: "1 gancho", n: "Talabarte 1 Gancho Mosquete Simples", price: 18, d: "Talabarte com 1 gancho mosquete simples.", f: "TALABARTE 1 GANCHO - MOSQUETE SIMPLES" },
+      { sid: "tala-mosq-2", l: "2 ganchos", n: "Talabarte 2 Ganchos Mosquete Simples", price: 18, d: "Talabarte com 2 ganchos mosquete simples.", f: "TALABARTE 02 GANCHOS - MOSQUETE SIMPLES" }
+    ] } },
 
   /* AROS */
-  { id: 'aros', cat: 'aros', nome: 'Par de Aros Tipo Bola', desc: 'Par de aros tipo bola para reposição.', price: 80, img: null,
-    opts: { nome: 'Medida', itens: [{ l: '8" (4 af.) e 10" (6 af.)', price: 80 }, { l: '12" repinique 8 af. / caixa 6 af.', price: 85 }, { l: '14" · 6 afinações', price: 90 }, { l: '16" · 6 afinações', price: 100 }, { l: '18" · 8 afinações', price: 115 }, { l: '20" · 8 afinações', price: 125 }, { l: '22" · 10 afinações', price: 130 }, { l: '24" · 10 afinações', price: 140 }, { l: '26" · 10 afinações', price: 155 }, { l: '28" · 12 afinações', price: 185 }] } },
+  { id: "aros", cat: "aros", nome: "Par de Aros Tipo Bola", desc: "", price: 80, img: null,
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "aros-8-10", l: "8\" e 10\"", n: "Par de Aros Tipo Bola 8\" e 10\"", price: 80, d: "Par de aros tipo bola 8\" (4 afinações) e 10\" (6 afinações).", f: "PAR DE ARO TIPO BOLA 08\" 04 AF. E 10\" 06 AF." },
+      { sid: "aros-12", l: "12\"", n: "Par de Aros Tipo Bola 12\"", price: 85, d: "Par de aros tipo bola 12\": repinique 8 afinações ou caixa 6 afinações.", f: "PAR DE ARO TIPO BOLA 12\" REP. 08 AF. / CAIXA 06 AF." },
+      { sid: "aros-14", l: "14\"", n: "Par de Aros Tipo Bola 14\"", price: 90, d: "Par de aros tipo bola 14\", 6 afinações.", f: "PAR DE ARO TIPO BOLA 14\" 06 AFINAÇÕES" },
+      { sid: "aros-16", l: "16\"", n: "Par de Aros Tipo Bola 16\"", price: 100, d: "Par de aros tipo bola 16\", 6 afinações.", f: "PAR DE ARO TIPO BOLA 16\" 06 AFINAÇÕES" },
+      { sid: "aros-18", l: "18\"", n: "Par de Aros Tipo Bola 18\"", price: 115, d: "Par de aros tipo bola 18\", 8 afinações.", f: "PAR DE ARO TIPO BOLA 18\" 08 AFINAÇÕES" },
+      { sid: "aros-20", l: "20\"", n: "Par de Aros Tipo Bola 20\"", price: 125, d: "Par de aros tipo bola 20\", 8 afinações.", f: "PAR DE ARO TIPO BOLA 20\" 08 AFINAÇÕES" },
+      { sid: "aros-22", l: "22\"", n: "Par de Aros Tipo Bola 22\"", price: 130, d: "Par de aros tipo bola 22\", 10 afinações.", f: "PAR DE ARO TIPO BOLA 22\" 10 AFINAÇÕES" },
+      { sid: "aros-24", l: "24\"", n: "Par de Aros Tipo Bola 24\"", price: 140, d: "Par de aros tipo bola 24\", 10 afinações.", f: "PAR DE ARO TIPO BOLA 24\" 10 AFINAÇÕES" },
+      { sid: "aros-26", l: "26\"", n: "Par de Aros Tipo Bola 26\"", price: 155, d: "Par de aros tipo bola 26\", 10 afinações.", f: "PAR DE ARO TIPO BOLA 26\" 10 AFINAÇÕES" },
+      { sid: "aros-28", l: "28\"", n: "Par de Aros Tipo Bola 28\"", price: 185, d: "Par de aros tipo bola 28\", 12 afinações.", f: "PAR DE ARO TIPO BOLA 28\" 12 AFINAÇÕES" }
+    ] } },
 
   /* ACESSÓRIOS E PEÇAS */
   { id: 'chave-t', cat: 'acessorios', nome: 'Chave de Afinação Especial "T"', desc: 'Chave de afinação formato T.', price: 32, img: 'w05' },
   { id: 'chave-l', cat: 'acessorios', nome: 'Chave de Afinação Especial "L"', desc: 'Chave de afinação formato L.', price: 32, img: 'w03' },
   { id: 'chave-man', cat: 'acessorios', nome: 'Chave Manivela Torneada', desc: 'Chave de afinação especial, manivela torneada.', price: 38, img: 'w04' },
-  { id: 'chave-tamb', cat: 'acessorios', nome: 'Chave para Tamborim', desc: 'Chave de afinação de tamborim.', price: 10, img: null,
-    opts: { nome: 'Modelo', itens: [{ l: 'Simples', price: 10 }, { l: 'Especial', price: 20 }] } },
-  { id: 'tirante', cat: 'acessorios', nome: 'Tirante', desc: 'Tirante de reposição. O de surdo tem rosca dupla e acabamento tipo unha.', price: 9, img: 'tirante-surdo-1', fotos: ['tirante-surdo-1', 'tirante-surdo-2', 'w14'],
-    opts: { nome: 'Para', itens: [{ l: 'Surdo 47 cm', price: 9 }, { l: 'Surdo 52 cm', price: 9 }, { l: 'Surdo 62 cm', price: 9 }, { l: 'Repinique 32 cm', price: 5, img: 'w14' }, { l: 'Caixa', price: 4, img: 'w14' }] } },
-  { id: 'puxador', cat: 'acessorios', nome: 'Puxador de Bordão', desc: 'Puxador de bordão para caixa.', price: 11, img: 'w00',
-    opts: { nome: 'Modelo', itens: [{ l: 'Especial', price: 11 }, { l: 'Simples', price: 4 }] } },
+  { id: "chave-tamb", cat: "acessorios", nome: "Chave para Tamborim", desc: "", price: 10, img: null,
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "chave-tamb-simples", l: "Simples", n: "Chave para Tamborim Simples", price: 10, d: "Chave de afinação simples para tamborim.", f: "CHAVE PARA TAMBORIM SIMPLES" },
+      { sid: "chave-tamb-especial", l: "Especial", n: "Chave para Tamborim Especial", price: 20, d: "Chave de afinação especial para tamborim.", f: "CHAVE PARA TAMBORIM ESPECIAL" }
+    ] } },
+  { id: "tirante", cat: "acessorios", nome: "Tirante", desc: "", price: 9, img: "tirante-surdo-1",
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "tirante-surdo-47", l: "Surdo 47 cm", n: "Tirante para Surdo 47 cm", price: 9, img: "tirante-surdo-1", d: "Tirante de surdo 47 cm, rosca dupla, acabamento tipo unha.", f: "TIRANTE PARA SURDO 47CM" },
+      { sid: "tirante-surdo-52", l: "Surdo 52 cm", n: "Tirante para Surdo 52 cm", price: 9, img: "tirante-surdo-1", d: "Tirante de surdo 52 cm, rosca dupla, acabamento tipo unha.", f: "TIRANTE PARA SURDO 52CM" },
+      { sid: "tirante-surdo-62", l: "Surdo 62 cm", n: "Tirante para Surdo 62 cm", price: 9, img: "tirante-surdo-2", d: "Tirante de surdo 62 cm, rosca dupla, acabamento tipo unha.", f: "TIRANTE PARA SURDO 62CM" },
+      { sid: "tirante-repi", l: "Repinique 32 cm", n: "Tirante para Repinique 32 cm", price: 5, img: "w14", d: "Tirante de repinique 32 cm.", f: "TIRANTE PARA REPINIQUE 32CM" },
+      { sid: "tirante-caixa", l: "Caixa", n: "Tirante para Caixa", price: 4, img: "w14", d: "Tirante de caixa.", f: "TIRANTE PARA CAIXA" }
+    ] } },
+  { id: "puxador", cat: "acessorios", nome: "Puxador de Bordão", desc: "", price: 11, img: "w00",
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "puxador-especial", l: "Especial", n: "Puxador de Bordão Especial", price: 11, img: "w00", d: "Puxador de bordão especial.", f: "PUXADOR DE BORDÃO ESPECIAL" },
+      { sid: "puxador-simples", l: "Simples", n: "Puxador de Bordão Simples", price: 4, d: "Puxador de bordão simples.", f: "PUXADOR DE BORDÃO SIMPLES" }
+    ] } },
   { id: 'bordao', cat: 'acessorios', nome: 'Bordão Especial', desc: 'Preço por unidade.', price: 6.5, img: null },
   { id: 'gancho-tamb', cat: 'acessorios', nome: 'Gancho com Porca para Tamborim', desc: 'Preço por unidade.', price: 6, img: 'w09' },
   { id: 'base-tamb', cat: 'acessorios', nome: 'Base para Tamborim', desc: 'Preço por unidade.', price: 4, img: null },
-  { id: 'porca', cat: 'acessorios', nome: 'Porca em Latão', desc: 'Preço por unidade.', price: 4, img: 'w01', fotos: ['w01', 'w02'],
-    opts: { nome: 'Modelo', itens: [{ l: 'Alta', price: 4, img: 'w01' }, { l: 'Baixa', price: 3, img: 'w02' }] } },
+  { id: "porca", cat: "acessorios", nome: "Porca de Latão", desc: "", price: 4, img: "w01",
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "porca-alta", l: "Alta", n: "Porca Alta de Latão", price: 4, img: "w01", d: "Porca alta em latão para afinação.", f: "PORCA ALTA DE LATÃO" },
+      { sid: "porca-baixa", l: "Baixa", n: "Porca Baixa de Latão", price: 3, img: "w02", d: "Porca baixa em latão para afinação.", f: "PORCA BAIXA DE LATÃO" }
+    ] } },
   { id: 'bala-aro', cat: 'acessorios', nome: 'Bala para Aro', desc: 'Preço por unidade.', price: 9, img: null },
   { id: 'gambito', cat: 'acessorios', nome: 'Gambito Maciço para Cuíca', desc: 'Gambito maciço de reposição.', price: 10, img: null },
-  { id: 'arquilho', cat: 'acessorios', nome: 'Arquilho', desc: 'Arquilho de reposição.', price: 22, img: null,
-    opts: { nome: 'Para', itens: [{ l: 'Cuíca 8" ou 10"', price: 22 }, { l: 'Surdo', price: 28 }] } },
+  { id: "arquilho", cat: "acessorios", nome: "Arquilho", desc: "", price: 22, img: null,
+    separar: true, opts: { nome: "Medida", itens: [
+      { sid: "arquilho-cuica", l: "Cuíca", n: "Arquilho para Cuíca 8\" ou 10\"", price: 22, d: "Arquilho para cuíca de 8\" ou 10\".", f: "ARQUILHO PARA CUICA 08\" OU 10\"" },
+      { sid: "arquilho-surdo", l: "Surdo", n: "Arquilho para Surdo", price: 28, d: "Arquilho para surdo.", f: "ARQUILHO PARA SURDO" }
+    ] } },
   { id: 'apito-sharx', cat: 'acessorios', nome: 'Apito Fox 40 Sharx', desc: 'Apito de mestre de bateria.', price: 120, img: 'p15-072', cut: true },
   { id: 'apito-classic', cat: 'acessorios', nome: 'Apito Fox 40 Classic', desc: 'Apito de mestre de bateria.', price: 70, img: 'p15-073', cut: true },
 
   /* PELES (fora da lista de 2026: confirmar com o Accacio) */
   { id: 'pele-cuica', cat: 'peles', nome: 'Pele de Cuíca Empachada', desc: 'Empachada no aro de madeira, gambito maciço.', price: 85, img: 'w40', foraLista: true,
-    opts: { nome: 'Medida', itens: [{ l: '8"', price: 85 }, { l: '9.1/2"', price: 90 }, { l: '10"', price: 90 }] } },
+    separar: true, opts: { nome: 'Medida', itens: [{ sid: 'pele-cuica-8', l: '8"', n: 'Pele de Cuíca Empachada 8"', price: 85 }, { sid: 'pele-cuica-9', l: '9.1/2"', n: 'Pele de Cuíca Empachada 9.1/2"', price: 90 }, { sid: 'pele-cuica-10', l: '10"', n: 'Pele de Cuíca Empachada 10"', price: 90 }] } },
   { id: 'pele-leitosa', cat: 'peles', nome: 'Pele Leitosa', desc: 'Pele leitosa de 6" a 28". Diz a medida e o valor é confirmado no WhatsApp.', price: null, img: 'w10', fotos: ['w10', 'w13', 'w08'], foraLista: true,
     opts: { nome: 'Medida', itens: ['6"', '8"', '10"', '12"', '13"', '14"', '16"', '18"', '20"', '22"', '24"', '26"', '28"'].map(l => ({ l })) } },
   { id: 'pele-couro', cat: 'peles', nome: 'Pele de Couro Prensada', desc: 'Pele de couro prensada de 6" a 26".', price: null, img: 'w12', foraLista: true,
@@ -161,3 +222,38 @@ window.NAIPES = [
   { id: 'agogo', nome: 'Agogô', cut: 'c47', modelos: ['agogo-inox', 'agogo-niq'], acess: [] },
   { id: 'cuica', nome: 'Cuíca', cut: 'c11', modelos: ['cuica-zinc', 'cuica-crom', 'cuica-alu8'], acess: [] }
 ];
+
+
+/* Descrição técnica de cada item (igual à lista de preços), usada no orçamento item por item */
+window.FICHAS = {
+  'caixa-mala': 'CAIXA MALACACHETA 12"X20 CM', 'caixa-mala-15': 'CAIXA MALACACHETA 12"X15 CM', 'caixa-mala-10': 'CAIXA MALACACHETA 10"X20 CM 04 LINHAS',
+  'caixa-tarol': 'CAIXA TAROL 12"X10CM', 'caixa-vazada': 'CAIXA MALACACHETA VAZADA 12"X20 CM', 'caixa-guerra': 'CAIXA GUERRA 14"X20 CM',
+  'repi-12': 'REPINIQUE 12"X30CM 08 AF.', 'repi-10': 'REPINIQUE 10"X30 CM 06 AF.',
+  'tamb-color': 'TAMBORIM AÇO INOX COLORIDO 06CM', 'tamb-madeira': 'TAMBORIM MADEIRA', 'tamb-abs': 'TAMBORIM ABS', 'tamb-alu5': 'TAMBORIM DE ALUMINIO LISO 5CM', 'frigideira': 'FRIGIDEIRA EM AÇO INOX COM BAQUETA',
+  'cuica-zinc': 'CUICA AÇO INOX AROS ZINCADOS, 08 AF.', 'cuica-crom': 'CUICA AÇO INOX AROS CROMADOS, 08 AF.', 'cuica-acrilico': 'CUICA 10"X30CM EM ACRILICO AROS CROMADOS 08 AF.', 'cuica-vazada': 'CUICA 10"X30CM VAZADA AROS CROMADOS 08 AF.', 'cuica-alu8': 'CUICA 08"X30CM EM ALUMINIO 06 AF.',
+  'agogo-inox': 'AGOGO 04 COPOS EM AÇO INOX', 'agogo-niq': 'AGOGO 04 COPOS NIQUELADO', 'choc-inox': 'CHOCALHO MAD. PLATINELAS DE AÇO INOX', 'choc-galv': 'CHOCALHO DE MAD. PLAT. AÇO GALVANIZADO', 'choc-inf': 'CHOCALHO MAD. INFANTIL PLAT. AÇO GALVANIZADO', 'timbal': 'TIMBAL 14X90CM ALUMINIO 16 AF.',
+  'baq-surdo': 'BAQUETA DE SURDO CABO DE MADEIRA', 'maceta-12': 'MACETA PARA SURDO 1ª E 2ª DUPLA CAMADA DE ESPUMA UND.', 'maceta-coq': 'MACETA PARA SURDO 3ª COQUINHO UND.', 'baquetao': 'BAQUETÃO 1ª P/ SURDO CABO MADEIRA 10 CAMADAS DE ESPUMA', 'macetao': 'MACETÃO 1ª COM 10 CAMADAS DE ESPUMA',
+  'baq-caixa': 'BAQUETA DE CAIXA', 'baq-bacurinha': 'PAR DE BAQUETA BACURINHA NYLON', 'baq-tamb-simples': 'BAQUETA PARA TAMBORIM SIMPLES EJETADA 03 PONTAS', 'baq-tamb-esp': 'BAQUETA PARA TAMBORIM ESPECIAL 03 PONTAS', 'baq-tamb-reg': 'BAQUETA PARA TAMBORIM COM REGULAGEM 03 PONTAS', 'baq-cot-3': 'BAQUETA PARA TAMBORIM COTONETE 03 PONTAS', 'baq-cot-5': 'BAQUETA PARA TAMBORIM COTONETE 05 PONTAS',
+  'tala-surdo': 'TALABARTE P/ SURDO COM OMBREIRA - 7CM DE LARGURA', 'tala-caixa': 'TALABARTE PARA CAIXA E REPINIQUE DENTE DE COELHO - 5CM', 'tala-2g': 'TALABARTE 02 GANCHOS DENTE DE COELHO - 5CM',
+  'chave-t': 'CHAVE DE AFINAÇÃO ESPECIAL "T"', 'chave-l': 'CHAVE DE AFINAÇÃO ESPECIAL "L"', 'chave-man': 'CHAVE DE AFINAÇÃO ESPECIAL MANIVELA - TORNEADA', 'bordao': 'BORDÃO ESPECIAL UNIDADE', 'gancho-tamb': 'GANCHO COM PORCA PARA TAMBORIM', 'base-tamb': 'BASE PARA TAMBORIM', 'bala-aro': 'BALA PARA ARO', 'gambito': 'GAMBITO PARA CUICA MACIÇO',
+  'apito-sharx': 'APITO SHARX', 'apito-classic': 'APITO CLASSIC'
+};
+
+/* Cada medida/modelo vira um produto separado, com a própria foto e descrição.
+   Assim o cliente vê exatamente o item que está pedindo. */
+(function separar() {
+  const novo = [], remap = {};
+  window.PRODUTOS.forEach(p => {
+    if (!p.separar) { if (!p.ficha && window.FICHAS[p.id]) p.ficha = window.FICHAS[p.id]; novo.push(p); return; }
+    p.opts.itens.forEach((o, i) => {
+      const id = o.sid || (p.id + '-' + i);
+      remap[p.id + ':' + i] = id; if (i === 0) remap[p.id] = id;
+      novo.push({ id, cat: p.cat, nome: o.n || (p.nome + ' ' + o.l), desc: o.d || p.desc, ficha: o.f || '',
+        price: o.price != null ? o.price : p.price, p10: o.p10, img: o.img || p.img, ilustrativa: !!(o.ilus || (!o.img && p.ilustrativa)),
+        destaque: p.destaque && i === 0, foraLista: p.foraLista, cut: o.img ? false : p.cut, grupo: p.id });
+    });
+  });
+  window.PRODUTOS.length = 0; novo.forEach(x => window.PRODUTOS.push(x));
+  window.REMAP = remap;
+  window.NAIPES.forEach(n => { n.modelos = n.modelos.map(m => remap[m] || m); n.acess = n.acess.map(([id, k]) => [remap[id] || id, k]); });
+})();

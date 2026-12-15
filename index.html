@@ -62,6 +62,32 @@ svg.f{fill:currentColor;stroke:none}
 .btn-ouro:hover{background:#ffd04f;transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(255,194,31,.75),0 3px 8px -2px rgba(0,0,0,.4)}
 .btn-linha{border:1.5px solid rgba(246,241,232,.28);color:var(--tinta)}
 .btn-linha:hover{border-color:var(--tinta);background:rgba(246,241,232,.06)}
+.btn-pdf{margin-top:10px;width:100%;background:transparent;color:var(--carvao);border:1.5px solid currentColor;box-shadow:none}
+#orc{display:none}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body.imprimindo>*:not(#orc){display:none!important}
+  body.imprimindo{background:#fff!important}
+  body.imprimindo #orc{display:block;color:#111;font:10.5pt/1.4 var(--body)}
+  #orc header{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:12px}
+  #orc h1{font:900 22pt/1 var(--display),sans-serif;text-transform:uppercase;margin:0 0 6px}
+  #orc header p{margin:0;font-size:9pt;color:#333}
+  #orc .nro{text-align:right;display:flex;flex-direction:column;font-size:9.5pt}
+  #orc .nro b{font:800 14pt var(--display);text-transform:uppercase}
+  #orc table{width:100%;border-collapse:collapse;margin-bottom:12px}
+  #orc .cli th{text-align:left;width:1%;white-space:nowrap;padding:3px 10px 3px 0;font-size:9pt;color:#444}
+  #orc .cli td{padding:3px 14px 3px 0}
+  #orc .itens th{background:#1a0f2e;color:#fff;font-size:8.5pt;text-transform:uppercase;letter-spacing:.04em;padding:5px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #orc .itens td{border-bottom:1px solid #ccc;padding:5px 6px;font-size:9pt;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #orc .itens td:last-child,#orc .itens td:nth-last-child(2),#orc .itens th:last-child,#orc .itens th:nth-last-child(2){text-align:right}
+  #orc .itens .d{text-align:left;white-space:normal;width:55%}
+  #orc .itens tr{break-inside:avoid}
+  #orc tfoot td{border:0;border-top:2px solid #111;font-size:11pt;text-align:right!important;padding-top:7px}
+  #orc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:9.5pt;margin:0 0 26px}
+  #orc dt{font-weight:800;text-transform:uppercase;font-size:8.5pt}
+  #orc dd{margin:0}
+  #orc footer p{margin:0 0 6px}
+}
 .btn-zap{background:var(--zap);color:#fff;box-shadow:0 12px 30px -12px rgba(31,174,91,.7)}
 .btn-zap:hover{background:#22c066;transform:translateY(-2px)}
 .btn[disabled]{opacity:.45;pointer-events:none}
@@ -704,6 +730,7 @@ function precoTxt(p){
 
 /* ---------- sacola ---------- */
 let sacola=store.get('redencao-sacola',[]);
+sacola=sacola.map(i=>{const r=(window.REMAP||{})[i.id+':'+(i.o||0)];return r&&!P[i.id]?{...i,id:r,o:0,k:r+'|0'}:i}).filter(i=>P[i.id]);
 sacola=sacola.filter(i=>P[i.id]);
 function salvar(){store.set('redencao-sacola',sacola);renderContagem();if(painelAberto==='pSacola')renderSacola()}
 function adicionar(id,opt=0,qtd=1,origem){
@@ -782,7 +809,7 @@ function card(p){
   const temOp=!!p.opts;
   return `<article class="prod" tabindex="0" data-id="${p.id}" aria-label="${esc(p.nome)}">
     <div class="foto ${p.cut?'cut':''}">${foto(p.img,p.nome)}
-      ${p.destaque?'<span class="tag">Mais pedido</span>':''}
+      ${p.destaque?'<span class="tag">Mais pedido</span>':''}${p.ilustrativa&&p.img?'<span class="ilus">Imagem ilustrativa</span>':''}
       <button class="add" data-add="${p.id}" aria-label="${temOp?'Escolher opções de ':'Adicionar '}${esc(p.nome)}">${ico(temOp?'seta':'mais')}<span class="rot">${temOp?'Escolher':(p.price==null?'Orçar':'Adicionar')}</span></button>
     </div>
     <h4>${esc(p.nome)}</h4>${precoTxt(p)}
@@ -851,7 +878,8 @@ function renderSacola(){
     </form>`;
     pe.innerHTML=`<div class="linha-tot"><span>${contar()} ${contar()>1?'itens':'item'}</span><strong class="num">${brl2(somar())}</strong></div>
       <p class="aviso">O pedido abre no WhatsApp da Redenção com a ficha completa. O frete a equipe combina com você por lá.</p>
-      <a class="btn btn-zap" id="enviar" target="_blank" rel="noopener" href="#">${ico('zap','i f')}Enviar pedido no WhatsApp</a>`;
+      <a class="btn btn-zap" id="enviar" target="_blank" rel="noopener" href="#">${ico('zap','i f')}Enviar pedido no WhatsApp</a>
+      <button type="button" class="btn btn-pdf" id="baixarPdf">${ico('seta')}Baixar orçamento em PDF</button>`;
     const F={nome:'fNome',doc:'fDoc',cep:'fCep',rua:'fRua',num:'fNum',comp:'fComp',bairro:'fBairro',cidade:'fCidade',obs:'fObs'};
     const ler=()=>{for(const k in F)dados[k]=$('#'+F[k]).value.trim();dados.receber=$('[name=receber]:checked').value;dados.pag=$('[name=pag]:checked').value;store.set('redencao-dados',dados)};
     const atualizaLink=()=>{$('#enviar').href=`https://wa.me/${ZAP}?text=${encodeURIComponent(mensagem())}`};
@@ -866,6 +894,7 @@ function renderSacola(){
     $('#enviar').onclick=e=>{ler();atualizaLink();let primeiro=null;for(const k in regras){const ok=regras[k]();marca(k,ok);if(!ok&&!primeiro)primeiro=k}
       if(primeiro){e.preventDefault();$('#'+F[primeiro]).focus();return}
       window.dataLayer=window.dataLayer||[];dataLayer.push({event:'pedido_whatsapp',value:somar(),currency:'BRL',itens:contar()});};
+    $('#baixarPdf').onclick=()=>{ler();let primeiro=null;for(const k in regras){const ok=regras[k]();marca(k,ok);if(!ok&&!primeiro)primeiro=k}if(primeiro){$('#'+F[primeiro]).focus();return}baixarOrc()};
   }
 }
 /* ---------- ficha: CPF/CNPJ e CEP ---------- */
@@ -884,8 +913,28 @@ async function endPorCep(cep,depois){const info=$('#cepInfo');if(info)info.textC
     $('#form')&&$('#form').dispatchEvent(new Event('input'));if(j.logradouro)$('#fNum').focus()}
   catch(e){if(info)info.textContent='Não achei esse CEP. Pode preencher o endereço na mão.'}
   depois&&depois()}
+
+/* ---------- orçamento item por item (descrição, qtd, marca, unitário, total) ---------- */
+const ORC={titulo:'Redenção Instrumentos Musicais',linhas:['Rua General Osório, 51 – Santa Ifigênia – São Paulo/SP','WhatsApp (11) 98062-0357'],marca:'Redenção',assina:'Equipe Redenção Instrumentos',contato:'WhatsApp (11) 98062-0357'};
+function descItem(p,o){const base=p.ficha||p.nome.toUpperCase();return o?`${base} – ${(p.opts.nome+' '+o.l).toUpperCase()}`:base}
+function linhasOrc(){return sacola.map((i,n)=>{const p=P[i.id],o=optOf(p,i.o),g=qtdGrupo(i.id,i.q),v=precoDe(p,i.o,g);return {n:n+1,desc:descItem(p,o),q:i.q,v,q10:p10De(p,i.o)!=null&&g>=10}})}
+function baixarOrc(){
+  const L=linhasOrc(),hoje=new Date(),num=[hoje.getFullYear()%100,hoje.getMonth()+1,hoje.getDate()].map(x=>String(x).padStart(2,'0')).join('')+'-'+String(hoje.getHours()).padStart(2,'0')+String(hoje.getMinutes()).padStart(2,'0');
+  const end=[`${dados.rua}${dados.num?', '+dados.num:''}${dados.comp?' ('+dados.comp+')':''}`,dados.bairro,dados.cidade,dados.cep?'CEP '+dados.cep:''].filter(x=>x&&x.trim()).join(' – ');
+  const cons=L.filter(l=>l.v==null).length;
+  let o=$('#orc');if(!o){o=document.createElement('div');o.id='orc';document.body.appendChild(o)}
+  o.innerHTML=`<header><div><h1>${esc(ORC.titulo)}</h1><p>${ORC.linhas.map(esc).join('<br>')}</p></div><div class="nro"><b>Orçamento</b><span>Nº ${num}</span><span>${hoje.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}</span></div></header>
+  <table class="cli"><tr><th>A/C</th><td colspan="3">${esc(dados.nome)}</td></tr><tr><th>CPF/CNPJ</th><td>${esc(dados.doc)}</td><th>Receber</th><td>${dados.receber==='retirar'?'Retirada no Centro de SP':'Entrega no endereço'}</td></tr><tr><th>Endereço</th><td colspan="3">${esc(end)}</td></tr></table>
+  <table class="itens"><thead><tr><th>Item</th><th class="d">Descrição</th><th>Qtd</th>${ORC.marca?'<th>Marca</th>':''}<th>Vl. unit.</th><th>Vl. total</th></tr></thead><tbody>
+  ${L.map(l=>`<tr><td>${l.n}</td><td class="d">${esc(l.desc)}${l.q10?' <small>(preço de quantidade)</small>':''}</td><td>${l.q}</td>${ORC.marca?`<td>${esc(ORC.marca.toUpperCase())}</td>`:''}<td>${l.v==null?'a consultar':brl2(l.v)}</td><td><b>${l.v==null?'a consultar':brl2(l.v*l.q)}</b></td></tr>`).join('')}
+  </tbody><tfoot><tr><td colspan="${ORC.marca?5:4}">Total${cons?` (${cons} ${cons>1?'itens':'item'} a consultar)`:''}</td><td><b>${brl2(somar())}</b></td></tr></tfoot></table>
+  <dl><dt>Disponibilidade</dt><dd>A confirmar no fechamento do pedido</dd><dt>Transporte</dt><dd>${dados.receber==='retirar'?'Retirada na loja':'Frete a combinar'}</dd><dt>Validade</dt><dd>30 dias</dd><dt>Pagamento</dt><dd>${esc(dados.pag)}</dd>${dados.obs?`<dt>Observações</dt><dd>${esc(dados.obs)}</dd>`:''}</dl>
+  <footer><p>Atenciosamente,</p><p><b>${esc(ORC.assina)}</b><br>${esc(ORC.contato)}</p></footer>`;
+  const t=document.title;document.title=`Orcamento ${num} ${dados.nome}`.replace(/[^\w À-ú-]/g,'');
+  document.body.classList.add('imprimindo');setTimeout(()=>{window.print();document.title=t;setTimeout(()=>document.body.classList.remove('imprimindo'),400)},60);
+}
 function mensagem(){
-  const linhas=sacola.map(i=>{const p=P[i.id],o=optOf(p,i.o),g=qtdGrupo(i.id,i.q),v=precoDe(p,i.o,g);return `• ${i.q}x ${p.nome}${o?` (${o.l})`:''} — ${v==null?'sob consulta':brl2(v*i.q)}${p10De(p,i.o)!=null&&g>=10?' (preço de quantidade)':''}`});
+  const linhas=linhasOrc().map(l=>`*${l.n}.* ${l.desc}\n    Qtd: ${l.q} · Unit.: ${l.v==null?'sob consulta':brl2(l.v)} · Total: ${l.v==null?'sob consulta':brl2(l.v*l.q)}${ORC.marca?` · Marca: ${ORC.marca}`:''}${l.q10?' (preço de quantidade)':''}`);
   const cons=sacola.filter(i=>precoDe(P[i.id],i.o,i.q)==null).length;
   const end=[`${dados.rua}${dados.num?', '+dados.num:''}${dados.comp?' ('+dados.comp+')':''}`,dados.bairro,dados.cidade,dados.cep?'CEP '+dados.cep:''].filter(x=>x&&x.trim()).join(' – ');
   let m=`Olá, Redenção! Vim pelo site e montei este pedido:\n\n${linhas.join('\n')}\n\n*Total dos itens: ${brl2(somar())}*`;
@@ -898,6 +947,7 @@ function mensagem(){
 /* ---------- monte sua bateria ---------- */
 const PRESETS={pequeno:{surdo1:1,surdo3:1,caixa:4,repinique:1,tamborim:3,chocalho:2,agogo:0,cuica:0},medio:{surdo1:2,surdo3:2,caixa:10,repinique:3,tamborim:8,chocalho:3,agogo:1,cuica:1},escola:{surdo1:4,surdo3:6,caixa:28,repinique:8,tamborim:20,chocalho:8,agogo:2,cuica:4},zerar:{}};
 const bat=store.get('redencao-bateria',{q:{},m:{}});
+for(const k in bat.m){const r=(window.REMAP||{})[bat.m[k]];if(r)bat.m[k]=r}
 const md=s=>{const [id,o]=String(s).split(':');return {id,o:+(o||0)}};
 const nomeMd=s=>{const {id,o}=md(s),p=P[id],op=optOf(p,o);return p.nome+(op?' '+op.l.split(' · ')[0]:'')};
 const modeloDe=n=>n.modelos.includes(bat.m[n.id])?bat.m[n.id]:n.modelos[0];
@@ -936,7 +986,7 @@ $('#levarBateria').onclick=e=>{const it=itensBateria();it.forEach(i=>{const ex=s
 
 /* ---------- palco do hero ---------- */
 const PALCO=[
-  {id:'surdo-cn',o:3,rot:'Surdo 22"',cut:'c45',w:47,l:25,b:30,d:0,pt:'-3%',z:1},
+  {id:'surdo-cn-22',rot:'Surdo 22"',cut:'c45',w:47,l:25,b:30,d:0,pt:'-3%',z:1},
   {id:'agogo-inox',rot:'Agogô',cut:'c47',w:29,l:69,b:43,d:4,pt:'-6%',z:2,r:6},
   {id:'caixa-mala',rot:'Caixa',cut:'c46',w:41,l:1,b:7,d:1,pt:'4%',z:3},
   {id:'cuica-zinc',rot:'Cuíca',cut:'c11',w:36,l:61,b:5,d:3,pt:'8%',z:3},
