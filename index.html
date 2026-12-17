@@ -62,6 +62,7 @@ svg.f{fill:currentColor;stroke:none}
 .btn-ouro:hover{background:#ffd04f;transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(255,194,31,.75),0 3px 8px -2px rgba(0,0,0,.4)}
 .btn-linha{border:1.5px solid rgba(246,241,232,.28);color:var(--tinta)}
 .btn-linha:hover{border-color:var(--tinta);background:rgba(246,241,232,.06)}
+.cod{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.62;margin-bottom:2px;font-variant-numeric:tabular-nums}
 .btn-pdf{margin-top:10px;width:100%;background:transparent;color:var(--carvao);border:1.5px solid currentColor;box-shadow:none}
 #orc{display:none}
 @media print{
@@ -698,7 +699,7 @@ fieldset{border:0;min-width:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="t" id="toastTxt"></span><button id="toastBtn">Ver sacola</button></div>
 
-<script src="assets/produtos.js?v=f43edda8"></script>
+<script src="assets/produtos.js?v=f0de034e"></script>
 <script>
 document.documentElement.classList.add('js');
 const ZAP='5511980620357';
@@ -786,7 +787,7 @@ function renderProduto(){
   $('#ppCorpo').innerHTML=`
     <div class="pp-foto ${isCut(img)?'cut':''}">${foto(img,p.nome,'',false)}${p.ilustrativa&&img?'<span class="ilus">Imagem meramente ilustrativa</span>':''}</div>
     ${fotos.filter(Boolean).length>1?`<div class="miniaturas">${fotos.map((f,i)=>`<button aria-label="Foto ${i+1}" aria-pressed="${img===f}" data-f="${i}"><img src="${src(f)}" alt=""></button>`).join('')}</div>`:''}
-    <h3 class="pp-nome" id="pp-nome">${esc(p.nome)}</h3>
+    ${p.cod?`<div class="cod">Cód. ${esc(p.cod)}</div>`:''}<h3 class="pp-nome" id="pp-nome">${esc(p.nome)}</h3>
     <p class="pp-preco num ${v==null?'consulta':''}">${v==null?'Sob consulta · a equipe confirma o valor no WhatsApp':brl2(v)+(d10!=null?' <small style="font-size:14px;color:var(--carvao-2)">cada</small>':'')}</p>${d10!=null?`<span class="pp-dez num">${qg>=10?'Preço de quantidade aplicado (10 ou mais)':`Até 9: ${brl2(precoDe(p,pp.o,1))} cada · com 10 ou mais: ${brl2(d10)} cada`}</span>`:''}
     <p class="pp-desc">${esc(p.desc)}</p>
     ${p.opts?`<fieldset class="pp-op"><legend>${esc(p.opts.nome)}</legend><div class="opcoes">${p.opts.itens.map((o,i)=>`<label><input type="radio" name="ppop" value="${i}" ${i===pp.o?'checked':''}><span>${esc(o.l)}${o.price!=null&&(o.price!==p.price||p.opts.itens.some(x=>x.price!=null&&x.price!==o.price))?' · '+brl(o.price):''}</span></label>`).join('')}</div></fieldset>`:''}
@@ -812,7 +813,7 @@ function card(p){
       ${p.destaque?'<span class="tag">Mais pedido</span>':''}${p.ilustrativa&&p.img?'<span class="ilus">Imagem ilustrativa</span>':''}
       <button class="add" data-add="${p.id}" aria-label="${temOp?'Escolher opções de ':'Adicionar '}${esc(p.nome)}">${ico(temOp?'seta':'mais')}<span class="rot">${temOp?'Escolher':(p.price==null?'Orçar':'Adicionar')}</span></button>
     </div>
-    <h4>${esc(p.nome)}</h4>${precoTxt(p)}
+    ${p.cod?`<div class="cod">Cód. ${esc(p.cod)}</div>`:''}<h4>${esc(p.nome)}</h4>${precoTxt(p)}
   </article>`;
 }
 function renderLista(){
@@ -917,24 +918,24 @@ async function endPorCep(cep,depois){const info=$('#cepInfo');if(info)info.textC
 /* ---------- orçamento item por item (descrição, qtd, marca, unitário, total) ---------- */
 const ORC={titulo:'Redenção Instrumentos Musicais',linhas:['Rua General Osório, 51 – Santa Ifigênia – São Paulo/SP','WhatsApp (11) 98062-0357'],marca:'Redenção',assina:'Equipe Redenção Instrumentos',contato:'WhatsApp (11) 98062-0357'};
 function descItem(p,o){const base=p.ficha||p.nome.toUpperCase();return o?`${base} – ${(p.opts.nome+' '+o.l).toUpperCase()}`:base}
-function linhasOrc(){return sacola.map((i,n)=>{const p=P[i.id],o=optOf(p,i.o),g=qtdGrupo(i.id,i.q),v=precoDe(p,i.o,g);return {n:n+1,desc:descItem(p,o),q:i.q,v,q10:p10De(p,i.o)!=null&&g>=10}})}
+function linhasOrc(){return sacola.map((i,n)=>{const p=P[i.id],o=optOf(p,i.o),g=qtdGrupo(i.id,i.q),v=precoDe(p,i.o,g);return {n:n+1,cod:p.cod||'',desc:descItem(p,o),q:i.q,v,q10:p10De(p,i.o)!=null&&g>=10}})}
 function baixarOrc(){
   const L=linhasOrc(),hoje=new Date(),num=[hoje.getFullYear()%100,hoje.getMonth()+1,hoje.getDate()].map(x=>String(x).padStart(2,'0')).join('')+'-'+String(hoje.getHours()).padStart(2,'0')+String(hoje.getMinutes()).padStart(2,'0');
   const end=[`${dados.rua}${dados.num?', '+dados.num:''}${dados.comp?' ('+dados.comp+')':''}`,dados.bairro,dados.cidade,dados.cep?'CEP '+dados.cep:''].filter(x=>x&&x.trim()).join(' – ');
-  const cons=L.filter(l=>l.v==null).length;
+  const cons=L.filter(l=>l.v==null).length,temCod=L.some(l=>l.cod);
   let o=$('#orc');if(!o){o=document.createElement('div');o.id='orc';document.body.appendChild(o)}
   o.innerHTML=`<header><div><h1>${esc(ORC.titulo)}</h1><p>${ORC.linhas.map(esc).join('<br>')}</p></div><div class="nro"><b>Orçamento</b><span>Nº ${num}</span><span>${hoje.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}</span></div></header>
   <table class="cli"><tr><th>A/C</th><td colspan="3">${esc(dados.nome)}</td></tr><tr><th>CPF/CNPJ</th><td>${esc(dados.doc)}</td><th>Receber</th><td>${dados.receber==='retirar'?'Retirada no Centro de SP':'Entrega no endereço'}</td></tr><tr><th>Endereço</th><td colspan="3">${esc(end)}</td></tr></table>
-  <table class="itens"><thead><tr><th>Item</th><th class="d">Descrição</th><th>Qtd</th>${ORC.marca?'<th>Marca</th>':''}<th>Vl. unit.</th><th>Vl. total</th></tr></thead><tbody>
-  ${L.map(l=>`<tr><td>${l.n}</td><td class="d">${esc(l.desc)}${l.q10?' <small>(preço de quantidade)</small>':''}</td><td>${l.q}</td>${ORC.marca?`<td>${esc(ORC.marca.toUpperCase())}</td>`:''}<td>${l.v==null?'a consultar':brl2(l.v)}</td><td><b>${l.v==null?'a consultar':brl2(l.v*l.q)}</b></td></tr>`).join('')}
-  </tbody><tfoot><tr><td colspan="${ORC.marca?5:4}">Total${cons?` (${cons} ${cons>1?'itens':'item'} a consultar)`:''}</td><td><b>${brl2(somar())}</b></td></tr></tfoot></table>
+  <table class="itens"><thead><tr><th>Item</th>${temCod?'<th>Cód.</th>':''}<th class="d">Descrição</th><th>Qtd</th>${ORC.marca?'<th>Marca</th>':''}<th>Vl. unit.</th><th>Vl. total</th></tr></thead><tbody>
+  ${L.map(l=>`<tr><td>${l.n}</td>${temCod?`<td>${esc(l.cod)}</td>`:''}<td class="d">${esc(l.desc)}${l.q10?' <small>(preço de quantidade)</small>':''}</td><td>${l.q}</td>${ORC.marca?`<td>${esc(ORC.marca.toUpperCase())}</td>`:''}<td>${l.v==null?'a consultar':brl2(l.v)}</td><td><b>${l.v==null?'a consultar':brl2(l.v*l.q)}</b></td></tr>`).join('')}
+  </tbody><tfoot><tr><td colspan="${(ORC.marca?5:4)+(temCod?1:0)}">Total${cons?` (${cons} ${cons>1?'itens':'item'} a consultar)`:''}</td><td><b>${brl2(somar())}</b></td></tr></tfoot></table>
   <dl><dt>Disponibilidade</dt><dd>A confirmar no fechamento do pedido</dd><dt>Transporte</dt><dd>${dados.receber==='retirar'?'Retirada na loja':'Frete a combinar'}</dd><dt>Validade</dt><dd>30 dias</dd><dt>Pagamento</dt><dd>${esc(dados.pag)}</dd>${dados.obs?`<dt>Observações</dt><dd>${esc(dados.obs)}</dd>`:''}</dl>
   <footer><p>Atenciosamente,</p><p><b>${esc(ORC.assina)}</b><br>${esc(ORC.contato)}</p></footer>`;
   const t=document.title;document.title=`Orcamento ${num} ${dados.nome}`.replace(/[^\w À-ú-]/g,'');
   document.body.classList.add('imprimindo');setTimeout(()=>{window.print();document.title=t;setTimeout(()=>document.body.classList.remove('imprimindo'),400)},60);
 }
 function mensagem(){
-  const linhas=linhasOrc().map(l=>`*${l.n}.* ${l.desc}\n    Qtd: ${l.q} · Unit.: ${l.v==null?'sob consulta':brl2(l.v)} · Total: ${l.v==null?'sob consulta':brl2(l.v*l.q)}${ORC.marca?` · Marca: ${ORC.marca}`:''}${l.q10?' (preço de quantidade)':''}`);
+  const linhas=linhasOrc().map(l=>`*${l.n}.* ${l.cod?`[${l.cod}] `:''}${l.desc}\n    Qtd: ${l.q} · Unit.: ${l.v==null?'sob consulta':brl2(l.v)} · Total: ${l.v==null?'sob consulta':brl2(l.v*l.q)}${ORC.marca?` · Marca: ${ORC.marca}`:''}${l.q10?' (preço de quantidade)':''}`);
   const cons=sacola.filter(i=>precoDe(P[i.id],i.o,i.q)==null).length;
   const end=[`${dados.rua}${dados.num?', '+dados.num:''}${dados.comp?' ('+dados.comp+')':''}`,dados.bairro,dados.cidade,dados.cep?'CEP '+dados.cep:''].filter(x=>x&&x.trim()).join(' – ');
   let m=`Olá, Redenção! Vim pelo site e montei este pedido:\n\n${linhas.join('\n')}\n\n*Total dos itens: ${brl2(somar())}*`;

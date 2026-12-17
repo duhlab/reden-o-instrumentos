@@ -150,11 +150,11 @@ window.PRODUTOS = [
       { sid: "chave-tamb-simples", l: "Simples", n: "Chave para Tamborim Simples", price: 10, d: "Chave de afinação simples para tamborim.", f: "CHAVE PARA TAMBORIM SIMPLES" },
       { sid: "chave-tamb-especial", l: "Especial", n: "Chave para Tamborim Especial", price: 20, d: "Chave de afinação especial para tamborim.", f: "CHAVE PARA TAMBORIM ESPECIAL" }
     ] } },
-  { id: "tirante", cat: "acessorios", nome: "Tirante", desc: "", price: 9, img: "tirante-surdo-1",
+  { id: "tirante", cat: "acessorios", nome: "Tirante", desc: "", price: 9, img: "tirantes-surdo",
     separar: true, opts: { nome: "Medida", itens: [
-      { sid: "tirante-surdo-47", l: "Surdo 47 cm", n: "Tirante para Surdo 47 cm", price: 9, img: "tirante-surdo-1", d: "Tirante de surdo 47 cm, rosca dupla, acabamento tipo unha.", f: "TIRANTE PARA SURDO 47CM" },
-      { sid: "tirante-surdo-52", l: "Surdo 52 cm", n: "Tirante para Surdo 52 cm", price: 9, img: "tirante-surdo-1", d: "Tirante de surdo 52 cm, rosca dupla, acabamento tipo unha.", f: "TIRANTE PARA SURDO 52CM" },
-      { sid: "tirante-surdo-62", l: "Surdo 62 cm", n: "Tirante para Surdo 62 cm", price: 9, img: "tirante-surdo-2", d: "Tirante de surdo 62 cm, rosca dupla, acabamento tipo unha.", f: "TIRANTE PARA SURDO 62CM" },
+      { sid: "tirante-surdo-47", l: "Surdo 47 cm", n: "Tirante para Surdo 47 cm", price: 9, img: "tirantes-surdo", d: "Tirante de surdo 47 cm, rosca dupla, acabamento tipo unha.", f: "TIRANTE PARA SURDO 47CM" },
+      { sid: "tirante-surdo-52", l: "Surdo 52 cm", n: "Tirante para Surdo 52 cm", price: 9, img: "tirantes-surdo", d: "Tirante de surdo 52 cm, rosca dupla, acabamento tipo unha.", f: "TIRANTE PARA SURDO 52CM" },
+      { sid: "tirante-surdo-62", l: "Surdo 62 cm", n: "Tirante para Surdo 62 cm", price: 9, img: "tirantes-surdo", d: "Tirante de surdo 62 cm, rosca dupla, acabamento tipo unha.", f: "TIRANTE PARA SURDO 62CM" },
       { sid: "tirante-repi", l: "Repinique 32 cm", n: "Tirante para Repinique 32 cm", price: 5, img: "w14", d: "Tirante de repinique 32 cm.", f: "TIRANTE PARA REPINIQUE 32CM" },
       { sid: "tirante-caixa", l: "Caixa", n: "Tirante para Caixa", price: 4, img: "w14", d: "Tirante de caixa.", f: "TIRANTE PARA CAIXA" }
     ] } },
@@ -239,6 +239,10 @@ window.FICHAS = {
   'apito-sharx': 'APITO SHARX', 'apito-classic': 'APITO CLASSIC'
 };
 
+/* Código interno de cada item (o mesmo do sistema da nota). Preencher: 'id-do-produto': 'CÓDIGO' */
+window.CODIGOS = {
+};
+
 /* Cada medida/modelo vira um produto separado, com a própria foto e descrição.
    Assim o cliente vê exatamente o item que está pedindo. */
 (function separar() {
@@ -253,6 +257,7 @@ window.FICHAS = {
         destaque: p.destaque && i === 0, foraLista: p.foraLista, cut: o.img ? false : p.cut, grupo: p.id });
     });
   });
+  novo.forEach(x => { if (window.CODIGOS[x.id]) x.cod = window.CODIGOS[x.id]; });
   window.PRODUTOS.length = 0; novo.forEach(x => window.PRODUTOS.push(x));
   window.REMAP = remap;
   window.NAIPES.forEach(n => { n.modelos = n.modelos.map(m => remap[m] || m); n.acess = n.acess.map(([id, k]) => [remap[id] || id, k]); });
