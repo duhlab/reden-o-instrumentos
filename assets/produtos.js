@@ -254,11 +254,68 @@ window.CODIGOS = {
       remap[p.id + ':' + i] = id; if (i === 0) remap[p.id] = id;
       novo.push({ id, cat: p.cat, nome: o.n || (p.nome + ' ' + o.l), desc: o.d || p.desc, ficha: o.f || '',
         price: o.price != null ? o.price : p.price, p10: o.p10, img: o.img || p.img, ilustrativa: !!(o.ilus || (!o.img && p.ilustrativa)),
-        destaque: p.destaque && i === 0, foraLista: p.foraLista, cut: o.img ? false : p.cut, grupo: p.id });
+        destaque: p.destaque && i === 0, fotos: o.fotos, foraLista: p.foraLista, cut: o.img ? false : p.cut, grupo: p.id });
     });
   });
   novo.forEach(x => { if (window.CODIGOS[x.id]) x.cod = window.CODIGOS[x.id]; });
   window.PRODUTOS.length = 0; novo.forEach(x => window.PRODUTOS.push(x));
   window.REMAP = remap;
   window.NAIPES.forEach(n => { n.modelos = n.modelos.map(m => remap[m] || m); n.acess = n.acess.map(([id, k]) => [remap[id] || id, k]); });
+})();
+
+
+/* Fotos e descrições que o Accacio mandou em 17/12 (cada foto respondida com o que é).
+   Aplicado depois de separar as medidas. Pra mudar um produto: ajusta aqui. */
+(function ajustes() {
+  const A = {
+    'base-tamb': { img: 'base-tamborim' },
+    'puxador-simples': { img: 'puxador-simples' },
+    'gambito': { img: 'gambito' },
+    'caixa-mala-15': { img: 'caixa-12x15', desc: 'Aro tipo bola, pele leitosa, porcas em latão, 6 linhas de bordão.' },
+    'caixa-mala-10': { img: 'caixa-10x20', desc: 'Aro tipo bola, pele leitosa, porcas em latão, 4 linhas de bordão.' },
+    'repi-10': { img: 'repinique-10' },
+    'bacurinha-6': { img: 'bacurinha-6', desc: 'Repinique 6"x30 cm (bacurinha), 4 afinações, aro tipo bola.' },
+    'bacurinha-8': { img: 'bacurinha-8', desc: 'Repinique 8"x30 cm (bacurinha), 6 afinações, aro tipo bola.', ficha: 'REPINIQUE 08"X30CM (BACURINHA) 06 AF.' },
+    'cuica-alu8': { img: 'cuica-alu8-b', fotos: ['cuica-alu8-b', 'cuica-alu8'] },
+    'cuica-acrilico': { fotos: ['cuica-acrilico-3', 'cuica-acrilico-1', 'cuica-acrilico-2'], img: 'cuica-acrilico-3',
+      desc: 'Corpo em acrílico, 10"x30 cm, 8 afinações, aros cromados, pele empachada no aro de madeira e gambito maciço, porcas altas em latão. Sob encomenda ou consultar disponibilidade.' },
+    'apito-sharx': { nome: 'Apito Convoy Sport Sharx', img: 'apito-sharx', desc: 'Apito de mestre de bateria, som bem alto. Cores sortidas.', ficha: 'APITO CONVOY SPORT SHARX' },
+    'baq-caixa': { nome: 'Baqueta de Caixa Ponta Oliva', img: 'baq-caixa-oliva', fotos: ['baq-caixa-oliva', 'baq-caixa-ponta'], desc: 'Baqueta de madeira para caixa, ponta oliva.', ficha: 'BAQUETA DE CAIXA PONTA OLIVA' },
+    'baq-repi-conica': { img: 'baq-repi-conica', ilustrativa: false },
+    'baq-repi-marfim': { nome: 'Baqueta para Repinique Marfim Reta', img: 'baq-repi-marfim', ilustrativa: false, desc: 'Baqueta de repinique marfim, reta.', ficha: 'BAQUETA PARA REPINIQUE MARFIM RETA' },
+    'baq-repi-jatoba': { nome: 'Baqueta para Repinique Jatobá Reta', img: 'baq-repi-jatoba', desc: 'Baqueta de repinique em jatobá, reta.', ficha: 'BAQUETA PARA REPINIQUE JATOBA RETA' },
+    'tamb-color': { fotos: ['w39', 'tamb-color-interno'], desc: 'Aço inox colorido, 6 cm de altura, ganchos achatados, acabamento interno mais confortável pra mão. Cores: branco, preto, azul e vermelho, todas no mesmo valor.' },
+    'tamb-inox-6': { fotos: ['tamb-inox-6', 'tamb-inox-interno'], desc: 'Tamborim em aço inox, aro de 6 cm de altura (alto), acabamento interno mais confortável pra mão.' },
+    'tamb-inox-5': { img: 'tamb-inox-5b', fotos: ['tamb-inox-5b', 'tamb-inox-5', 'tamb-inox-interno'], desc: 'Tamborim em aço inox, aro de 5 cm de altura (baixo), acabamento interno mais confortável pra mão.' },
+    'tamb-abs': { img: 'tamb-abs-2', fotos: ['tamb-abs-2', 'tamb-abs-1', 'w18'] },
+    'chave-tamb-simples': { img: 'chave-tamb-simples' },
+    'chave-tamb-especial': { img: 'chave-tamb-especial' },
+    'tirante-surdo-47': { img: 'tirantes-surdo' }, 'tirante-surdo-52': { img: 'tirantes-surdo' }, 'tirante-surdo-62': { img: 'tirantes-surdo' },
+    'tirante-repi': { img: 'tirantes-repi-caixa', fotos: ['tirantes-repi-caixa', 'w14'] },
+    'tirante-caixa': { img: 'tirantes-repi-caixa', fotos: ['tirantes-repi-caixa', 'w14'] },
+    'aros-12': { img: 'aro-repinique-8af', fotos: ['aro-repinique-8af', 'aro-caixa-6af-1', 'aro-caixa-6af-2'] },
+    'aros-14': { img: 'aro-caixa-6af-1', fotos: ['aro-caixa-6af-1', 'aro-caixa-6af-2'] },
+    'aros-16': { img: 'aro-surdo-8af', ilustrativa: true },
+    'aros-18': { img: 'aro-surdo-8af' }, 'aros-20': { img: 'aro-surdo-8af' },
+    'aros-22': { img: 'aro-surdo-10af' }, 'aros-24': { img: 'aro-surdo-10af' }, 'aros-26': { img: 'aro-surdo-10af' }, 'aros-28': { img: 'aro-surdo-10af', ilustrativa: true }
+  };
+  const P = window.PRODUTOS;
+  P.forEach(p => {
+    const a = A[p.id]; if (!a) return;
+    Object.assign(p, a);
+    if (a.img && !a.fotos) p.fotos = undefined;
+    if (a.img && a.ilustrativa === undefined) p.ilustrativa = false;
+    if (a.img) p.cut = false;
+    if (p.cat === 'aros') p.desc = (p.desc || '').replace(/\s*Também vendemos.*$/, '') + ' Também vendemos o aro por unidade, é só pedir.';
+  });
+  // produtos novos (valor confirmado pelo Accacio no WhatsApp quando não tem preço)
+  const novos = [
+    { id: 'aro-tamb-6', cat: 'aros', nome: 'Aro para Tamborim 6"', desc: 'Aro de reposição para tamborim de 6".', ficha: 'ARO PARA TAMBORIM 06"', price: 10, img: 'aro-tamborim-6' },
+    { id: 'terminal-bordao', cat: 'acessorios', nome: 'Terminal para Bordão', desc: 'Terminal de fixação do bordão da caixa.', ficha: 'TERMINAL PARA BORDÃO', price: null, img: 'terminal-bordao-1', fotos: ['terminal-bordao-1', 'terminal-bordao-2'] },
+    { id: 'pele-cristal-tamb-6', cat: 'peles', nome: 'Pele Cristal para Tamborim 6"', desc: 'Pele cristal de 250 micras de espessura, para tamborim de 6".', ficha: 'PELE CRISTAL PARA TAMBORIM 06" 250 MICRAS', price: null, img: 'pele-cristal-tamb-6', fotos: ['pele-cristal-tamb-6', 'pele-cristal'] },
+    { id: 'pele-cristal-repi-12', cat: 'peles', nome: 'Pele Cristal para Repinique 12"', desc: 'Pele cristal de 250 micras de espessura, para repinique de 12".', ficha: 'PELE CRISTAL PARA REPINIQUE 12" 250 MICRAS', price: null, img: 'pele-cristal-repi-12', fotos: ['pele-cristal-repi-12', 'pele-cristal'] },
+    { id: 'pele-estudo-tamb', cat: 'peles', nome: 'Pele de Estudo para Tamborim', desc: 'Pele de estudo (abafada) para treinar sem incomodar.', ficha: 'PELE DE ESTUDO PARA TAMBORIM', price: null, img: 'pele-estudo-tamb' },
+    { id: 'pele-estudo-12', cat: 'peles', nome: 'Pele de Estudo para Caixa e Repinique 12"', desc: 'Pele de estudo (abafada) de 12", serve em caixa e repinique.', ficha: 'PELE DE ESTUDO PARA CAIXA / REPINIQUE 12"', price: null, img: 'pele-estudo-12' }
+  ];
+  novos.forEach(n => { if (!P.some(p => p.id === n.id)) { if (window.CODIGOS[n.id]) n.cod = window.CODIGOS[n.id]; P.push(n); } });
 })();
