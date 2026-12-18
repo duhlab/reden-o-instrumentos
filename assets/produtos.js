@@ -182,12 +182,43 @@ window.PRODUTOS = [
   { id: 'apito-classic', cat: 'acessorios', nome: 'Apito Fox 40 Classic', desc: 'Apito de mestre de bateria.', price: 70, img: 'p15-073', cut: true },
 
   /* PELES (fora da lista de 2026: confirmar com o Accacio) */
-  { id: 'pele-cuica', cat: 'peles', nome: 'Pele de Cuíca Empachada', desc: 'Empachada no aro de madeira, gambito maciço.', price: 85, img: 'w40', foraLista: true,
-    separar: true, opts: { nome: 'Medida', itens: [{ sid: 'pele-cuica-8', l: '8"', n: 'Pele de Cuíca Empachada 8"', price: 85 }, { sid: 'pele-cuica-9', l: '9.1/2"', n: 'Pele de Cuíca Empachada 9.1/2"', price: 90 }, { sid: 'pele-cuica-10', l: '10"', n: 'Pele de Cuíca Empachada 10"', price: 90 }] } },
-  { id: 'pele-leitosa', cat: 'peles', nome: 'Pele Leitosa', desc: 'Pele leitosa de 6" a 28". Diz a medida e o valor é confirmado no WhatsApp.', price: null, img: 'w10', fotos: ['w10', 'w13', 'w08'], foraLista: true,
-    opts: { nome: 'Medida', itens: ['6"', '8"', '10"', '12"', '13"', '14"', '16"', '18"', '20"', '22"', '24"', '26"', '28"'].map(l => ({ l })) } },
-  { id: 'pele-couro', cat: 'peles', nome: 'Pele de Couro Prensada', desc: 'Pele de couro prensada de 6" a 26".', price: null, img: 'w12', foraLista: true,
-    opts: { nome: 'Medida', itens: ['6"', '8"', '10"', '12"', '14"', '16"', '18"', '20"', '22"', '24"', '26"'].map(l => ({ l })) } },
+  { id: 'pele-cuica', cat: 'peles', nome: 'Pele de Cuíca Empachada', desc: 'Empachada no aro de madeira, gambito maciço.', price: 60, img: 'w40',
+    separar: true, opts: { nome: 'Medida', itens: [{ sid: 'pele-cuica-6', l: '6"', n: 'Pele de Cuíca Empachada 6"', price: 60, f: 'PELE CUICA 06"' }, { sid: 'pele-cuica-8', l: '8"', n: 'Pele de Cuíca Empachada 8"', price: 85, cod: '314', f: 'PELE CUICA 08"' }, { sid: 'pele-cuica-9', l: '9.1/2"', n: 'Pele de Cuíca Empachada 9.1/2"', price: 90, cod: '1570', f: 'PELE CUICA 9,5"' }, { sid: 'pele-cuica-10', l: '10"', n: 'Pele de Cuíca Empachada 10"', price: 90, cod: '815', f: 'PELE CUICA 10"' }] } },
+  { id: 'pele-leitosa', cat: 'peles', nome: 'Pele Leitosa', desc: '', price: 7, img: 'w10', fotos: ['w10', 'w13', 'w08'],
+    separar: true, opts: { nome: 'Medida', itens: [
+      { sid: "pele-leitosa-6", l: "6\"", n: "Pele Leitosa 6\"", price: 7, cod: "03", d: "Pele leitosa 6\", perfil fino.", f: "PELE LEITOSA 06\" PERFIL FINO" },
+      { sid: "pele-leitosa-8", l: "8\"", n: "Pele Leitosa 8\"", price: 9, cod: "04", d: "Pele leitosa 8\", perfil fino.", f: "PELE LEITOSA 08\" PERFIL FINO" },
+      { sid: "pele-leitosa-10", l: "10\"", n: "Pele Leitosa 10\"", price: 10, cod: "05", d: "Pele leitosa 10\", perfil fino.", f: "PELE LEITOSA 10\" PERFIL FINO" },
+      { sid: "pele-leitosa-11", l: "11\"", n: "Pele Leitosa 11\"", price: 12, cod: "06", d: "Pele leitosa 11\", perfil fino.", f: "PELE LEITOSA 11\" PERFIL FINO" },
+      { sid: "pele-leitosa-12", l: "12\"", n: "Pele Leitosa 12\"", price: 13, cod: "07", d: "Pele leitosa 12\", perfil fino.", f: "PELE LEITOSA 12\" PERFIL FINO" },
+      { sid: "pele-leitosa-13", l: "13\"", n: "Pele Leitosa 13\"", price: 14, cod: "08", d: "Pele leitosa 13\", perfil fino.", f: "PELE LEITOSA 13\" PERFIL FINO" },
+      { sid: "pele-leitosa-14", l: "14\"", n: "Pele Leitosa 14\"", price: 15, cod: "09", d: "Pele leitosa 14\", perfil fino.", f: "PELE LEITOSA 14\" PERFIL FINO" },
+      { sid: "pele-leitosa-16", l: "16\"", n: "Pele Leitosa 16\"", price: 34, cod: "10", d: "Pele leitosa 16\", perfil largo.", f: "PELE LEITOSA 16\" PERFIL LARGO" },
+      { sid: "pele-leitosa-18", l: "18\"", n: "Pele Leitosa 18\"", price: 38, cod: "11", d: "Pele leitosa 18\", perfil largo.", f: "PELE LEITOSA 18\" PERFIL LARGO" },
+      { sid: "pele-leitosa-20", l: "20\"", n: "Pele Leitosa 20\"", price: 43, cod: "12", d: "Pele leitosa 20\", perfil largo.", f: "PELE LEITOSA 20\" PERFIL LARGO" },
+      { sid: "pele-leitosa-22", l: "22\"", n: "Pele Leitosa 22\"", price: 48, cod: "13", d: "Pele leitosa 22\", perfil largo.", f: "PELE LEITOSA 22\" PERFIL LARGO" },
+      { sid: "pele-leitosa-24", l: "24\"", n: "Pele Leitosa 24\"", price: 52, cod: "14", d: "Pele leitosa 24\", perfil largo.", f: "PELE LEITOSA 24\" PERFIL LARGO" },
+      { sid: "pele-leitosa-26", l: "26\"", n: "Pele Leitosa 26\"", price: 56, cod: "15", d: "Pele leitosa 26\", perfil largo.", f: "PELE LEITOSA 26\" PERFIL LARGO" },
+      { sid: "pele-leitosa-28", l: "28\"", n: "Pele Leitosa 28\"", price: 145, cod: "1865", d: "Pele leitosa 28\", perfil largo.", f: "PELE LEITOSA 28\" PERFIL LARGO" }
+    ] } },
+  { id: 'pele-couro', cat: 'peles', nome: 'Pele de Couro', desc: '', price: 20, img: 'w12',
+    separar: true, opts: { nome: 'Medida', itens: [
+      { sid: "pele-couro-6", l: "6\"", n: "Pele de Couro 6\"", price: 20, cod: "2018", d: "Pele de couro prensada 6\".", f: "PELE DE COURO 06\"" },
+      { sid: "pele-couro-8", l: "8\"", n: "Pele de Couro 8\"", price: 22, cod: "1966", d: "Pele de couro prensada 8\".", f: "PELE DE COURO 08\"" },
+      { sid: "pele-couro-10", l: "10\"", n: "Pele de Couro 10\"", price: 40, cod: "1105", d: "Pele de couro prensada 10\".", f: "PELE DE COURO 10\"" },
+      { sid: "pele-couro-11", l: "11\"", n: "Pele de Couro 11\"", price: 43, cod: "1106", d: "Pele de couro prensada 11\".", f: "PELE DE COURO 11\"" },
+      { sid: "pele-couro-12", l: "12\"", n: "Pele de Couro 12\"", price: 47, cod: "1107", d: "Pele de couro prensada 12\".", f: "PELE DE COURO 12\"" },
+      { sid: "pele-couro-13", l: "13\"", n: "Pele de Couro 13\"", price: 58, d: "Pele de couro prensada 13\".", f: "PELE DE COURO 13\"" },
+      { sid: "pele-couro-14", l: "14\"", n: "Pele de Couro 14\"", price: 68, cod: "772", d: "Pele de couro prensada 14\".", f: "PELE DE COURO 14\"" },
+      { sid: "pele-couro-16", l: "16\"", n: "Pele de Couro 16\"", price: 100, cod: "1886", d: "Pele de couro prensada 16\".", f: "PELE DE COURO 16\"" },
+      { sid: "pele-couro-18", l: "18\"", n: "Pele de Couro 18\"", price: 113, cod: "1651", d: "Pele de couro prensada 18\".", f: "PELE DE COURO 18\"" },
+      { sid: "pele-couro-20", l: "20\"", n: "Pele de Couro 20\"", price: 128, cod: "2047", d: "Pele de couro prensada 20\".", f: "PELE DE COURO 20\"" },
+      { sid: "pele-couro-22", l: "22\"", n: "Pele de Couro 22\"", price: 143, cod: "1125", d: "Pele de couro prensada 22\".", f: "PELE DE COURO 22\"" },
+      { sid: "pele-couro-24", l: "24\"", n: "Pele de Couro 24\"", price: 157, cod: "1853", d: "Pele de couro prensada 24\".", f: "PELE DE COURO 24\"" },
+      { sid: "pele-couro-26", l: "26\"", n: "Pele de Couro 26\"", price: 184, cod: "1262", d: "Pele de couro prensada 26\".", f: "PELE DE COURO 26\"" },
+      { sid: "pele-couro-28", l: "28\"", n: "Pele de Couro 28\"", price: 200, cod: "921", d: "Pele de couro prensada 28\".", f: "PELE DE COURO 28\"" },
+      { sid: "pele-couro-29", l: "29\"", n: "Pele de Couro 29\"", price: 230, cod: "922", d: "Pele de couro prensada 29\".", f: "PELE DE COURO 29\"" }
+    ] } },
 
   /* PERSONALIZAÇÃO — Adesivos e Peles 2027 */
   { id: 'pele-sublimada', cat: 'personalizacao', nome: 'Pele Sublimada', ilustrativa: true, desc: 'Pele com a arte do seu grupo, escola ou bloco. Até 9 peles vale o preço de balcão. A partir de 10 peles sublimadas no pedido, todas saem pelo preço de quantidade.', somaVariacoes: true, price: 37, img: 'arte-pele', destaque: true,
@@ -254,7 +285,7 @@ window.CODIGOS = {
       remap[p.id + ':' + i] = id; if (i === 0) remap[p.id] = id;
       novo.push({ id, cat: p.cat, nome: o.n || (p.nome + ' ' + o.l), desc: o.d || p.desc, ficha: o.f || '',
         price: o.price != null ? o.price : p.price, p10: o.p10, img: o.img || p.img, ilustrativa: !!(o.ilus || (!o.img && p.ilustrativa)),
-        destaque: p.destaque && i === 0, fotos: o.fotos, foraLista: p.foraLista, cut: o.img ? false : p.cut, grupo: p.id });
+        destaque: p.destaque && i === 0, fotos: o.fotos || (o.img ? undefined : p.fotos), cod: o.cod, foraLista: p.foraLista, cut: o.img ? false : p.cut, grupo: p.id });
     });
   });
   novo.forEach(x => { if (window.CODIGOS[x.id]) x.cod = window.CODIGOS[x.id]; });
@@ -269,6 +300,8 @@ window.CODIGOS = {
 (function ajustes() {
   const A = {
     'base-tamb': { img: 'base-tamborim' },
+    'timbal': { img: 'timbal-1', fotos: ['timbal-1', 'timbal-2'], desc: 'Timbal 14"x90 cm em alumínio, 16 afinações.' },
+    'baq-tamb-simples': { nome: 'Baqueta de Tamborim Simples Injetada', img: 'baq-tamb-ejetada', desc: 'Injetada, 3 pontas. Preço por unidade.' },
     'puxador-simples': { img: 'puxador-simples' },
     'gambito': { img: 'gambito' },
     'caixa-mala-15': { img: 'caixa-12x15', desc: 'Aro tipo bola, pele leitosa, porcas em latão, 6 linhas de bordão.' },
