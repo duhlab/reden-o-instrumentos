@@ -63,6 +63,24 @@ svg.f{fill:currentColor;stroke:none}
 .btn-linha{border:1.5px solid rgba(246,241,232,.28);color:var(--tinta)}
 .btn-linha:hover{border-color:var(--tinta);background:rgba(246,241,232,.06)}
 .cod{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.62;margin-bottom:2px;font-variant-numeric:tabular-nums}
+.multi{display:grid;gap:8px}
+.mo .passo output{color:var(--tinta)}
+.mo .passo button:disabled{opacity:.35}
+.mo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;border:1.5px solid var(--linha,#e2ddd5);transition:border-color .25s,background .25s}
+.mo.on{border-color:var(--carvao,#1a0f2e);background:rgba(26,15,46,.04)}
+.mo-nome{flex:1;text-align:left;background:none;border:0;padding:4px 0;font:inherit;font-weight:700;font-size:15px;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.mo-nome small{font-weight:600;font-size:12.5px;opacity:.7}
+.mo.ver .mo-nome{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1.5px}
+.pp-op legend small{font-weight:600;opacity:.6;margin-left:6px;font-size:.85em}
+.preco.duplo{display:block}
+.preco.duplo .ap{display:block;font-size:12px;font-weight:600;opacity:.65;margin-bottom:2px}
+.preco.duplo .cols{display:flex;gap:16px;flex-wrap:wrap}
+.preco.duplo .cols>span{display:flex;flex-direction:column;line-height:1.1}
+.preco.duplo .cols small{font-size:11px;font-weight:700;opacity:.62;margin-top:3px}
+.limpar{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;height:44px;border:0;background:none;color:var(--carvao-2,#5c5470);font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px}
+.limpar svg{width:16px;height:16px}
+.limpar:hover,.limpar.conf{color:#c2273b}
+.limpar.conf{background:rgba(194,39,59,.08)}
 .btn-pdf{margin-top:10px;width:100%;background:transparent;color:var(--carvao);border:1.5px solid currentColor;box-shadow:none}
 #orc{display:none}
 @media print{
@@ -699,7 +717,7 @@ fieldset{border:0;min-width:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="t" id="toastTxt"></span><button id="toastBtn">Ver sacola</button></div>
 
-<script src="assets/produtos.js?v=77020e86"></script>
+<script src="assets/produtos.js?v=644574d8"></script>
 <script>
 document.documentElement.classList.add('js');
 const ZAP='5511980620357';
@@ -726,7 +744,8 @@ function precoTxt(p){
   if(p.price==null)return '<span class="preco consulta">Sob consulta</span>';
   const ps=p.opts?p.opts.itens.map(o=>o.price??p.price):[p.price];const mn=Math.min(...ps);
   const d=p.opts?p.opts.itens.map(o=>o.p10).filter(x=>x!=null):(p.p10!=null?[p.p10]:[]);
-  return `<span class="preco num">${ps.some(x=>x!==mn)?'<small>a partir de </small>':''}${brl(mn)}${d.length?`<span class="dez">com 10 ou mais: a partir de ${brl(Math.min(...d))}</span>`:''}</span>`;
+  if(d.length){const ap=ps.some(x=>x!==mn);return `<span class="preco num duplo">${ap?'<small class="ap">a partir de</small>':''}<span class="cols"><span>${brl(mn)}<small>até 9 peças</small></span><span>${brl(Math.min(...d))}<small>10 ou mais</small></span></span></span>`}
+  return `<span class="preco num">${ps.some(x=>x!==mn)?'<small>a partir de </small>':''}${brl(mn)}</span>`;
 }
 
 /* ---------- sacola ---------- */
@@ -781,22 +800,23 @@ $('#abrirSacola').onclick=()=>abrir('pSacola');$('#barra').onclick=()=>abrir('pS
 
 /* ---------- produto ---------- */
 let pp={id:null,o:0,q:1,f:0};
-function abrirProduto(id,o=0){pp={id,o,q:1,f:0};const p=P[id],oi=optOf(p,o);if(oi&&oi.img&&p.fotos)pp.f=Math.max(0,p.fotos.indexOf(oi.img));renderProduto();abrir('pProd')}
+function abrirProduto(id,o=0){pp={id,o,q:1,f:0,qs:{[o]:1}};const p=P[id],oi=optOf(p,o);if(oi&&oi.img&&p.fotos)pp.f=Math.max(0,p.fotos.indexOf(oi.img));renderProduto();abrir('pProd')}
 function renderProduto(){
-  const p=P[pp.id];const fotos=p.fotos||[p.img];const img=p.opts&&optOf(p,pp.o).img?imgDe(p,pp.o):fotos[pp.f]||p.img;const qg=p.somaVariacoes?pp.q+sacola.filter(x=>x.id===p.id).reduce((a,x)=>a+x.q,0):pp.q;const v=precoDe(p,pp.o,qg);const d10=p10De(p,pp.o);
+  const p=P[pp.id];const fotos=p.fotos||[p.img];const img=p.opts&&optOf(p,pp.o).img?imgDe(p,pp.o):fotos[pp.f]||p.img;const totQs=p.opts?Object.values(pp.qs).reduce((a,b)=>a+b,0):pp.q;const qg=p.somaVariacoes?totQs+sacola.filter(x=>x.id===p.id).reduce((a,x)=>a+x.q,0):(p.opts?(pp.qs[pp.o]||1):pp.q);const totV=p.opts?Object.entries(pp.qs).reduce((a,[i,q])=>{const pv=precoDe(p,+i,p.somaVariacoes?qg:q);return a+(pv!=null?pv*q:0)},0):null;const algumConsulta=p.opts&&Object.entries(pp.qs).some(([i,q])=>q>0&&precoDe(p,+i,1)==null);const v=precoDe(p,pp.o,qg);const d10=p10De(p,pp.o);
   $('#ppCorpo').innerHTML=`
     <div class="pp-foto ${isCut(img)?'cut':''}">${foto(img,p.nome,'',false)}${p.ilustrativa&&img?'<span class="ilus">Imagem meramente ilustrativa</span>':''}</div>
     ${fotos.filter(Boolean).length>1?`<div class="miniaturas">${fotos.map((f,i)=>`<button aria-label="Foto ${i+1}" aria-pressed="${img===f}" data-f="${i}"><img src="${src(f)}" alt=""></button>`).join('')}</div>`:''}
     ${p.cod?`<div class="cod">Cód. ${esc(p.cod)}</div>`:''}<h3 class="pp-nome" id="pp-nome">${esc(p.nome)}</h3>
     <p class="pp-preco num ${v==null?'consulta':''}">${v==null?'Sob consulta · a equipe confirma o valor no WhatsApp':brl2(v)+(d10!=null?' <small style="font-size:14px;color:var(--carvao-2)">cada</small>':'')}</p>${d10!=null?`<span class="pp-dez num">${qg>=10?'Preço de quantidade aplicado (10 ou mais)':`Até 9: ${brl2(precoDe(p,pp.o,1))} cada · com 10 ou mais: ${brl2(d10)} cada`}</span>`:''}
     <p class="pp-desc">${esc(p.desc)}</p>
-    ${p.opts?`<fieldset class="pp-op"><legend>${esc(p.opts.nome)}</legend><div class="opcoes">${p.opts.itens.map((o,i)=>`<label><input type="radio" name="ppop" value="${i}" ${i===pp.o?'checked':''}><span>${esc(o.l)}${o.price!=null&&(o.price!==p.price||p.opts.itens.some(x=>x.price!=null&&x.price!==o.price))?' · '+brl(o.price):''}</span></label>`).join('')}</div></fieldset>`:''}
-    <div class="pp-qtd"><strong>Quantidade</strong><div class="passo"><button data-pq="-1" aria-label="Menos" ${pp.q<=1?'disabled':''}>${ico('menos')}</button><output class="num">${pp.q}</output><button data-pq="1" aria-label="Mais">${ico('mais')}</button></div></div>`;
-  $('#ppPe').innerHTML=`<button class="btn btn-ouro" id="ppAdd" style="background:var(--carvao);color:#fff;box-shadow:none">${ico('sacola')}${v==null?'Adicionar para orçar':'Adicionar · '+brl2(v*pp.q)}</button>`;
+    ${p.opts?`<fieldset class="pp-op"><legend>${esc(p.opts.nome)} <small>escolha quantos de cada</small></legend><div class="multi">${p.opts.itens.map((o,i)=>{const q=pp.qs[i]||0;const pr=precoDe(p,i,1),p10=o.p10;return `<div class="mo ${q?'on':''} ${i===pp.o?'ver':''}"><button type="button" class="mo-nome" data-ver="${i}" aria-pressed="${i===pp.o}">${esc(o.l)}<small class="num">${pr==null?'sob consulta':brl(pr)+(p10!=null?' · 10+: '+brl(p10):'')}</small></button><div class="passo"><button data-oq="-1" data-i="${i}" aria-label="Menos ${esc(o.l)}" ${q<=0?'disabled':''}>${ico('menos')}</button><output class="num">${q}</output><button data-oq="1" data-i="${i}" aria-label="Mais ${esc(o.l)}">${ico('mais')}</button></div></div>`}).join('')}</div></fieldset>`:`
+    <div class="pp-qtd"><strong>Quantidade</strong><div class="passo"><button data-pq="-1" aria-label="Menos" ${pp.q<=1?'disabled':''}>${ico('menos')}</button><output class="num">${pp.q}</output><button data-pq="1" aria-label="Mais">${ico('mais')}</button></div></div>`}`;
+  $('#ppPe').innerHTML=p.opts?`<button class="btn btn-ouro" id="ppAdd" style="background:var(--carvao);color:#fff;box-shadow:none" ${totQs?'':'disabled'}>${ico('sacola')}${!totQs?'Escolha a quantidade acima':`Adicionar ${totQs} ${totQs>1?'itens':'item'}`+(totV?' · '+brl2(totV):'')+(algumConsulta&&totV?' + sob consulta':(algumConsulta?' para orçar':''))}</button>`:`<button class="btn btn-ouro" id="ppAdd" style="background:var(--carvao);color:#fff;box-shadow:none">${ico('sacola')}${v==null?'Adicionar para orçar':'Adicionar · '+brl2(v*pp.q)}</button>`;
   $$('#ppCorpo [data-f]').forEach(b=>b.onclick=()=>{pp.f=+b.dataset.f;if(p.opts)pp.o=p.opts.itens.findIndex(o=>o.img===fotos[pp.f]);if(pp.o<0)pp.o=0;renderProduto()});
-  $$('#ppCorpo [name=ppop]').forEach(r=>r.onchange=()=>{pp.o=+r.value;const o=optOf(p,pp.o);if(o.img&&fotos.includes(o.img))pp.f=fotos.indexOf(o.img);renderProduto();$(`#ppCorpo [name=ppop][value="${pp.o}"]`).focus()});
+  $$('#ppCorpo [data-ver]').forEach(b=>b.onclick=()=>{pp.o=+b.dataset.ver;if(!pp.qs[pp.o])pp.qs[pp.o]=1;const o=optOf(p,pp.o);if(o.img&&fotos.includes(o.img))pp.f=fotos.indexOf(o.img);renderProduto();$(`#ppCorpo [data-ver="${pp.o}"]`).focus()});
+  $$('#ppCorpo [data-oq]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;pp.qs[i]=Math.max(0,(pp.qs[i]||0)+ +b.dataset.oq);pp.o=i;renderProduto();const nb=$(`#ppCorpo [data-oq="${b.dataset.oq}"][data-i="${i}"]`);(nb&&!nb.disabled?nb:$(`#ppCorpo [data-oq="1"][data-i="${i}"]`)).focus()});
   $$('#ppCorpo [data-pq]').forEach(b=>b.onclick=()=>{pp.q=Math.max(1,pp.q+ +b.dataset.pq);renderProduto();const nb=$(`#ppCorpo [data-pq="${b.dataset.pq}"]`);nb&&!nb.disabled&&nb.focus()});
-  $('#ppAdd').onclick=e=>{adicionar(pp.id,pp.o,pp.q);fechar();pular()};
+  $('#ppAdd').onclick=e=>{if(p.opts){const es=Object.entries(pp.qs).filter(([i,q])=>q>0);if(!es.length)return;es.forEach(([i,q])=>{const k=p.id+'|'+i;const it=sacola.find(x=>x.k===k);if(it)it.q+=q;else sacola.push({k,id:p.id,o:+i,q})});salvar();toast(es.length>1?`${totQs} itens de ${p.nome} na sacola`:`${totQs>1?totQs+'x ':''}${p.nome} · ${optOf(p,+es[0][0]).l} na sacola`)}else adicionar(pp.id,pp.o,pp.q);fechar();pular()};
 }
 
 /* ---------- catálogo ---------- */
@@ -847,9 +867,11 @@ function renderSacola(){
       <button class="remover" data-rm="${i.k}" aria-label="Remover ${esc(p.nome)}">${ico('lixo')}</button></div>`}).join('');
     pe.innerHTML=`<div class="linha-tot"><span>${contar()} ${contar()>1?'itens':'item'}</span><strong class="num">${brl2(somar())}</strong></div>
       <p class="aviso">${consulta?`${consulta} ${consulta>1?'itens sob consulta entram':'item sob consulta entra'} no pedido e a equipe confirma o valor. `:''}Frete e parcelamento combinados no WhatsApp.</p>
-      <button class="btn btn-ouro" id="irDados" style="background:var(--carvao);color:#fff;box-shadow:none">Continuar ${ico('seta')}</button>`;
+      <button class="btn btn-ouro" id="irDados" style="background:var(--carvao);color:#fff;box-shadow:none">Continuar ${ico('seta')}</button>
+      <button type="button" class="limpar" id="limpar">${ico('lixo')}Limpar pedido</button>`;
     corpo.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const it=sacola.find(i=>i.k===b.dataset.k);it.q=Math.max(1,it.q+ +b.dataset.q);salvar();const nb=$(`#sacCorpo [data-q="${b.dataset.q}"][data-k="${CSS.escape(b.dataset.k)}"]`);nb&&!nb.disabled&&nb.focus()});
     corpo.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{sacola=sacola.filter(i=>i.k!==b.dataset.rm);salvar()});
+    let confLimpar=0;$('#limpar').onclick=e=>{const b=e.currentTarget;if(!confLimpar){confLimpar=1;b.classList.add('conf');b.lastChild.textContent='Toca de novo pra limpar tudo';setTimeout(()=>{confLimpar=0;if(b.isConnected){b.classList.remove('conf');b.lastChild.textContent='Limpar pedido'}},3500);return}sacola=[];salvar();toast('Pedido limpo')};
     $('#irDados').onclick=()=>{etapa='dados';renderSacola();corpo.scrollTop=0;setTimeout(()=>$('#fNome').focus(),50)};
   }else{
     corpo.innerHTML=`<form class="form" id="form" novalidate>

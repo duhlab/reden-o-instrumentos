@@ -221,7 +221,7 @@ window.PRODUTOS = [
     ] } },
 
   /* PERSONALIZAÇÃO — Adesivos e Peles 2027 */
-  { id: 'pele-sublimada', cat: 'personalizacao', nome: 'Pele Sublimada', ilustrativa: true, desc: 'Pele com a arte do seu grupo, escola ou bloco. Até 9 peles vale o preço de balcão. A partir de 10 peles sublimadas no pedido, todas saem pelo preço de quantidade.', somaVariacoes: true, price: 37, img: 'arte-pele', destaque: true,
+  { id: 'pele-sublimada', cat: 'personalizacao', nome: 'Pele Sublimada', ilustrativa: true, desc: 'Pele com a arte do seu grupo, escola ou bloco. Preço unitário: um valor até 9 peças e outro a partir de 10 peças ou mais (somando as medidas). Até 9 peles vale o preço de balcão. A partir de 10 peles sublimadas no pedido, todas saem pelo preço de quantidade.', somaVariacoes: true, price: 37, img: 'arte-pele', destaque: true,
     opts: { nome: 'Medida', itens: [
       { l: '6"', price: 37, p10: 17 }, { l: '8"', price: 39, p10: 19 }, { l: '10"', price: 40, p10: 20 }, { l: '11"', price: 42, p10: 22 },
       { l: '12"', price: 43, p10: 23 }, { l: '12" alta', price: 48, p10: 28 }, { l: '13"', price: 44, p10: 24 }, { l: '14"', price: 45, p10: 25 },
@@ -300,11 +300,24 @@ window.CODIGOS = {
 (function ajustes() {
   const A = {
     'base-tamb': { img: 'base-tamborim' },
+    'arquilho-cuica': { img: 'arquilho-madeira', desc: 'Arquilho de madeira para cuíca de 8" ou 10".' },
+    'arquilho-surdo': { img: 'arquilho-madeira', price: null, ilustrativa: true, desc: 'Arquilho de madeira para surdo. Muda só o tamanho: diz a medida do surdo que eu confirmo o valor.' },
+    'gancho-tamb': { img: 'gancho-tamborim' },
+    'bordao': { img: 'bordao' },
+    'baq-bacurinha': { img: 'baq-bacurinha' },
+    'tala-mosq-1': { img: 'talabarte-1-gancho' },
+    'tala-mosq-2': { img: 'talabarte-2-ganchos' },
+    'caixa-guerra': { img: 'caixa-guerra' },
+    'caixa-vazada': { img: 'caixa-vazada' },
+    'choc-inf': { img: 'chocalho-infantil' },
+    'baquetao': { img: 'baquetao' },
+    'pelicula-cob': { img: 'pelicula-cobertura' },
+    'baq-surdo': { nome: 'Baqueta de Surdo 1ª e 2ª Tradicional', img: 'baq-surdo-12', desc: 'Baqueta tradicional para surdo de primeira e de segunda. Preço por unidade.', ficha: 'BAQUETA DE SURDO 1ª E 2ª TRADICIONAL' },
     'timbal': { img: 'timbal-1', fotos: ['timbal-1', 'timbal-2'], desc: 'Timbal 14"x90 cm em alumínio, 16 afinações.' },
     'baq-tamb-simples': { nome: 'Baqueta de Tamborim Simples Injetada', img: 'baq-tamb-ejetada', desc: 'Injetada, 3 pontas. Preço por unidade.' },
     'puxador-simples': { img: 'puxador-simples' },
     'gambito': { img: 'gambito' },
-    'caixa-mala-15': { img: 'caixa-12x15', desc: 'Aro tipo bola, pele leitosa, porcas em latão, 6 linhas de bordão.' },
+    'caixa-mala-15': { img: 'caixa-12x15-b', fotos: ['caixa-12x15-b', 'caixa-12x15'], desc: 'Aro tipo bola, pele leitosa, porcas em latão, 6 linhas de bordão.' },
     'caixa-mala-10': { img: 'caixa-10x20', desc: 'Aro tipo bola, pele leitosa, porcas em latão, 4 linhas de bordão.' },
     'repi-10': { img: 'repinique-10' },
     'bacurinha-6': { img: 'bacurinha-6', desc: 'Repinique 6"x30 cm (bacurinha), 4 afinações, aro tipo bola.' },
@@ -313,10 +326,10 @@ window.CODIGOS = {
     'cuica-acrilico': { fotos: ['cuica-acrilico-3', 'cuica-acrilico-1', 'cuica-acrilico-2'], img: 'cuica-acrilico-3',
       desc: 'Corpo em acrílico, 10"x30 cm, 8 afinações, aros cromados, pele empachada no aro de madeira e gambito maciço, porcas altas em latão. Sob encomenda ou consultar disponibilidade.' },
     'apito-sharx': { nome: 'Apito Convoy Sport Sharx', img: 'apito-sharx', desc: 'Apito de mestre de bateria, som bem alto. Cores sortidas.', ficha: 'APITO CONVOY SPORT SHARX' },
-    'baq-caixa': { nome: 'Baqueta de Caixa Ponta Oliva', img: 'baq-caixa-oliva', fotos: ['baq-caixa-oliva', 'baq-caixa-ponta'], desc: 'Baqueta de madeira para caixa, ponta oliva.', ficha: 'BAQUETA DE CAIXA PONTA OLIVA' },
-    'baq-repi-conica': { img: 'baq-repi-conica', ilustrativa: false },
+    'baq-caixa': { nome: 'Baqueta de Caixa Ponta Oliva', img: 'baq-caixa-par', fotos: ['baq-caixa-par', 'baq-caixa-oliva', 'baq-caixa-ponta'], desc: 'Baqueta de madeira para caixa, ponta oliva.', ficha: 'BAQUETA DE CAIXA PONTA OLIVA' },
+    'baq-repi-conica': { img: 'baq-repi-conica-2', fotos: ['baq-repi-conica-2', 'baq-repi-conica'], ilustrativa: false },
     'baq-repi-marfim': { nome: 'Baqueta para Repinique Marfim Reta', img: 'baq-repi-marfim', ilustrativa: false, desc: 'Baqueta de repinique marfim, reta.', ficha: 'BAQUETA PARA REPINIQUE MARFIM RETA' },
-    'baq-repi-jatoba': { nome: 'Baqueta para Repinique Jatobá Reta', img: 'baq-repi-jatoba', desc: 'Baqueta de repinique em jatobá, reta.', ficha: 'BAQUETA PARA REPINIQUE JATOBA RETA' },
+    'baq-repi-jatoba': { nome: 'Baqueta para Repinique Jatobá Reta', img: 'baq-repi-jatoba-2', fotos: ['baq-repi-jatoba-2', 'baq-repi-jatoba'], desc: 'Baqueta de repinique em jatobá, reta.', ficha: 'BAQUETA PARA REPINIQUE JATOBA RETA' },
     'tamb-color': { fotos: ['w39', 'tamb-color-interno'], desc: 'Aço inox colorido, 6 cm de altura, ganchos achatados, acabamento interno mais confortável pra mão. Cores: branco, preto, azul e vermelho, todas no mesmo valor.' },
     'tamb-inox-6': { fotos: ['tamb-inox-6', 'tamb-inox-interno'], desc: 'Tamborim em aço inox, aro de 6 cm de altura (alto), acabamento interno mais confortável pra mão.' },
     'tamb-inox-5': { img: 'tamb-inox-5b', fotos: ['tamb-inox-5b', 'tamb-inox-5', 'tamb-inox-interno'], desc: 'Tamborim em aço inox, aro de 5 cm de altura (baixo), acabamento interno mais confortável pra mão.' },
@@ -326,8 +339,6 @@ window.CODIGOS = {
     'tirante-surdo-47': { img: 'tirantes-surdo' }, 'tirante-surdo-52': { img: 'tirantes-surdo' }, 'tirante-surdo-62': { img: 'tirantes-surdo' },
     'tirante-repi': { img: 'tirantes-repi-caixa', fotos: ['tirantes-repi-caixa', 'w14'] },
     'tirante-caixa': { img: 'tirantes-repi-caixa', fotos: ['tirantes-repi-caixa', 'w14'] },
-    'aros-12': { img: 'aro-repinique-8af', fotos: ['aro-repinique-8af', 'aro-caixa-6af-1', 'aro-caixa-6af-2'] },
-    'aros-14': { img: 'aro-caixa-6af-1', fotos: ['aro-caixa-6af-1', 'aro-caixa-6af-2'] },
     'aros-16': { img: 'aro-surdo-8af', ilustrativa: true },
     'aros-18': { img: 'aro-surdo-8af' }, 'aros-20': { img: 'aro-surdo-8af' },
     'aros-22': { img: 'aro-surdo-10af' }, 'aros-24': { img: 'aro-surdo-10af' }, 'aros-26': { img: 'aro-surdo-10af' }, 'aros-28': { img: 'aro-surdo-10af', ilustrativa: true }
@@ -342,7 +353,23 @@ window.CODIGOS = {
     if (p.cat === 'aros') p.desc = (p.desc || '').replace(/\s*Também vendemos.*$/, '') + ' Também vendemos o aro por unidade, é só pedir.';
   });
   // produtos novos (valor confirmado pelo Accacio no WhatsApp quando não tem preço)
+  // aros de 12" e 14": um item pra cada instrumento (mesmo valor), pra saber pra qual é
+  const iA = id => P.findIndex(p => p.id === id);
+  [['aros-12', [
+    { id: 'aros-12-repi', nome: 'Par de Aros 12" para Repinique', desc: 'Par de aros tipo bola 12" para repinique, 8 afinações.', ficha: 'PAR DE ARO TIPO BOLA 12" REPINIQUE 08 AF.', img: 'aro-repinique-8af' },
+    { id: 'aros-12-caixa', nome: 'Par de Aros 12" para Caixa', desc: 'Par de aros tipo bola 12" para caixa, 6 afinações.', ficha: 'PAR DE ARO TIPO BOLA 12" CAIXA 06 AF.', img: 'aro-caixa-6af-1', fotos: ['aro-caixa-6af-1', 'aro-caixa-6af-2'] }]],
+   ['aros-14', [
+    { id: 'aros-14-caixa', nome: 'Par de Aros 14" para Caixa', desc: 'Par de aros tipo bola 14" para caixa, 6 afinações.', ficha: 'PAR DE ARO TIPO BOLA 14" CAIXA 06 AF.', img: 'aro-caixa-6af-1', fotos: ['aro-caixa-6af-1', 'aro-caixa-6af-2'] },
+    { id: 'aros-14-mor', nome: 'Par de Aros 14" para Repinique Mor', desc: 'Par de aros tipo bola 14" para repinique mor, 6 afinações.', ficha: 'PAR DE ARO TIPO BOLA 14" REPINIQUE MOR 06 AF.', img: 'aro-caixa-6af-1', ilustrativa: true }]]
+  ].forEach(([velho, novos2]) => {
+    const i = iA(velho); if (i < 0) return; const base = P[i];
+    const itens = novos2.map(n => ({ cat: 'aros', price: base.price, ...n, desc: n.desc + ' Também vendemos o aro por unidade, é só pedir.' }));
+    itens.forEach(n => { if (window.CODIGOS[n.id]) n.cod = window.CODIGOS[n.id]; });
+    P.splice(i, 1, ...itens);
+    Object.keys(window.REMAP).forEach(k => { if (window.REMAP[k] === velho) window.REMAP[k] = itens[0].id; });
+  });
   const novos = [
+    { id: 'baq-surdo-3', cat: 'baquetas', nome: 'Baqueta de Surdo 3ª Tradicional', desc: 'Baqueta tradicional para surdo de terceira. Preço por unidade.', ficha: 'BAQUETA DE SURDO 3ª TRADICIONAL', price: 23, img: 'baq-surdo-3' },
     { id: 'aro-tamb-6', cat: 'aros', nome: 'Aro para Tamborim 6"', desc: 'Aro de reposição para tamborim de 6".', ficha: 'ARO PARA TAMBORIM 06"', price: 10, img: 'aro-tamborim-6' },
     { id: 'terminal-bordao', cat: 'acessorios', nome: 'Terminal para Bordão', desc: 'Terminal de fixação do bordão da caixa.', ficha: 'TERMINAL PARA BORDÃO', price: null, img: 'terminal-bordao-1', fotos: ['terminal-bordao-1', 'terminal-bordao-2'] },
     { id: 'pele-cristal-tamb-6', cat: 'peles', nome: 'Pele Cristal para Tamborim 6"', desc: 'Pele cristal de 250 micras de espessura, para tamborim de 6".', ficha: 'PELE CRISTAL PARA TAMBORIM 06" 250 MICRAS', price: null, img: 'pele-cristal-tamb-6', fotos: ['pele-cristal-tamb-6', 'pele-cristal'] },
