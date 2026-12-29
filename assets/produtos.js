@@ -221,7 +221,7 @@ window.PRODUTOS = [
     ] } },
 
   /* PERSONALIZAÇÃO — Adesivos e Peles 2027 */
-  { id: 'pele-sublimada', cat: 'personalizacao', nome: 'Pele Sublimada', ilustrativa: true, desc: 'Pele com a arte do seu grupo, escola ou bloco. Preço unitário: um valor até 9 peças e outro a partir de 10 peças ou mais (somando as medidas). Até 9 peles vale o preço de balcão. A partir de 10 peles sublimadas no pedido, todas saem pelo preço de quantidade.', somaVariacoes: true, price: 37, img: 'arte-pele', destaque: true,
+  { id: 'pele-sublimada', cat: 'personalizacao', nome: 'Pele Sublimada', ilustrativa: true, desc: 'Pele com a arte do seu grupo, escola ou bloco. Preço unitário por medida: até 9 peças de uma medida fica o valor cheio, a partir de 10 da mesma medida entra o preço de quantidade. Até 9 peles vale o preço de balcão. A partir de 10 peles sublimadas no pedido, todas saem pelo preço de quantidade.', price: 37, img: 'arte-pele', destaque: true,
     opts: { nome: 'Medida', itens: [
       { l: '6"', price: 37, p10: 17 }, { l: '8"', price: 39, p10: 19 }, { l: '10"', price: 40, p10: 20 }, { l: '11"', price: 42, p10: 22 },
       { l: '12"', price: 43, p10: 23 }, { l: '12" alta', price: 48, p10: 28 }, { l: '13"', price: 44, p10: 24 }, { l: '14"', price: 45, p10: 25 },
