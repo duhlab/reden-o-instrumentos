@@ -917,7 +917,7 @@ function renderSacola(){
     $('#enviar').onclick=e=>{ler();atualizaLink();let primeiro=null;for(const k in regras){const ok=regras[k]();marca(k,ok);if(!ok&&!primeiro)primeiro=k}
       if(primeiro){e.preventDefault();$('#'+F[primeiro]).focus();return}
       window.dataLayer=window.dataLayer||[];dataLayer.push({event:'pedido_whatsapp',value:somar(),currency:'BRL',itens:contar()});};
-    $('#baixarPdf').onclick=()=>{ler();let primeiro=null;for(const k in regras){const ok=regras[k]();marca(k,ok);if(!ok&&!primeiro)primeiro=k}if(primeiro){$('#'+F[primeiro]).focus();return}baixarOrc()};
+    $('#baixarPdf').onclick=()=>{ler();let primeiro=null;for(const k in regras){const ok=regras[k]();marca(k,ok);if(!ok&&!primeiro)primeiro=k}if(primeiro){$('#'+F[primeiro]).focus();return}gerarPdfOrc($('#baixarPdf'))};
   }
 }
 /* ---------- ficha: CPF/CNPJ e CEP ---------- */
@@ -955,6 +955,48 @@ function baixarOrc(){
   <footer><p>Atenciosamente,</p><p><b>${esc(ORC.assina)}</b><br>${esc(ORC.contato)}</p></footer>`;
   const t=document.title;document.title=`Orcamento ${num} ${dados.nome}`.replace(/[^\w À-ú-]/g,'');
   document.body.classList.add('imprimindo');setTimeout(()=>{window.print();document.title=t;setTimeout(()=>document.body.classList.remove('imprimindo'),400)},60);
+}
+
+/* ---------- orçamento em PDF de verdade (arquivo), funciona no celular e no computador ---------- */
+function carregarJs(src){return new Promise((ok,erro)=>{if(document.querySelector(`script[data-v="${src}"]`))return ok();const sc=document.createElement('script');sc.src=src;sc.dataset.v=src;sc.onload=ok;sc.onerror=erro;document.head.appendChild(sc)})}
+async function gerarPdfOrc(botao){
+  const txt=botao?botao.innerHTML:'';if(botao){botao.disabled=true;botao.textContent='Gerando PDF…'}
+  try{
+    await carregarJs('assets/vendor/jspdf.umd.min.js');await carregarJs('assets/vendor/jspdf.plugin.autotable.min.js');
+    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+    const L=linhasOrc(),hoje=new Date(),p2=x=>String(x).padStart(2,'0');
+    const num=`${p2(hoje.getFullYear()%100)}${p2(hoje.getMonth()+1)}${p2(hoje.getDate())}-${p2(hoje.getHours())}${p2(hoje.getMinutes())}`;
+    const temCod=L.some(l=>l.cod),cons=L.filter(l=>l.v==null).length;
+    const end=[`${dados.rua||''}${dados.num?', '+dados.num:''}${dados.comp?' ('+dados.comp+')':''}`,dados.bairro,dados.cidade,dados.cep?'CEP '+dados.cep:''].filter(x=>x&&String(x).trim()).join(' – ');
+    const W=210,M=14;let y=18;
+    doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(ORC.titulo.toUpperCase(),M,y);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(70);ORC.linhas.forEach((l,i)=>doc.text(l,M,y+6+i*4.5));
+    doc.setTextColor(20);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text('ORÇAMENTO',W-M,y,{align:'right'});
+    doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text('Nº '+num,W-M,y+6,{align:'right'});doc.text(hoje.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}),W-M,y+10.5,{align:'right'});
+    y+=8+ORC.linhas.length*4.5;doc.setDrawColor(20);doc.setLineWidth(.6);doc.line(M,y,W-M,y);y+=6;
+    const cli=[['A/C',dados.nome||''],['CPF/CNPJ',dados.doc||''],['Endereço',end],['Receber',dados.receber==='retirar'?'Retirada no Centro de SP':'Entrega no endereço']];
+    doc.setFontSize(9.5);cli.forEach(([k,v])=>{if(!v)return;doc.setFont('helvetica','bold');doc.setTextColor(80);doc.text(k,M,y);doc.setFont('helvetica','normal');doc.setTextColor(20);const ls=doc.splitTextToSize(v,W-M*2-26);doc.text(ls,M+26,y);y+=4.8*ls.length});
+    y+=2;
+    const head=['Item',...(temCod?['Cód.']:[]),'Descrição','Qtd',...(ORC.marca?['Marca']:[]),'Vl. unit.','Vl. total'];
+    const body=L.map(l=>[String(l.n),...(temCod?[l.cod||'']:[]),l.desc+(l.q10?' (preço de quantidade)':''),String(l.q),...(ORC.marca?[ORC.marca.toUpperCase()]:[]),l.v==null?'a consultar':brl2(l.v),l.v==null?'a consultar':brl2(l.v*l.q)]);
+    const nc=head.length,iD=temCod?2:1;
+    doc.autoTable({startY:y,head:[head],body,theme:'plain',margin:{left:M,right:M},styles:{font:'helvetica',fontSize:8.5,cellPadding:{top:2,bottom:2,left:1.6,right:1.6},textColor:20,lineColor:[210,210,210],lineWidth:{bottom:.2}},
+      headStyles:{fillColor:[26,15,46],textColor:255,fontStyle:'bold',fontSize:8},
+      columnStyles:Object.assign({0:{halign:'center',cellWidth:10},[iD]:{cellWidth:'auto'},[iD+1]:{halign:'center',cellWidth:12},[nc-2]:{halign:'right',cellWidth:24},[nc-1]:{halign:'right',cellWidth:26,fontStyle:'bold'}},temCod?{1:{cellWidth:16}}:{},ORC.marca?{[iD+2]:{cellWidth:20,halign:'center'}}:{}),
+      foot:[[{content:'TOTAL'+(cons?` (${cons} ${cons>1?'itens':'item'} a consultar)`:''),colSpan:nc-1,styles:{halign:'right'}},{content:brl2(somar()),styles:{halign:'right'}}]],
+      footStyles:{fontStyle:'bold',fontSize:10.5,textColor:20,lineColor:20,lineWidth:{top:.6}}});
+    y=doc.lastAutoTable.finalY+8;if(y>255){doc.addPage();y=20}
+    const info=[['Disponibilidade','A confirmar no fechamento do pedido'],['Transporte',dados.receber==='retirar'?'Retirada na loja':'Frete a combinar'],['Validade','30 dias'],['Pagamento',dados.pag||''],...(dados.obs?[['Observações',dados.obs]]:[])];
+    doc.setFontSize(9.5);info.forEach(([k,v])=>{if(!v)return;doc.setFont('helvetica','bold');doc.text(k.toUpperCase(),M,y);doc.setFont('helvetica','normal');const ls=doc.splitTextToSize(v,W-M*2-36);doc.text(ls,M+36,y);y+=5*ls.length});
+    y+=10;if(y>270){doc.addPage();y=24}
+    doc.text('Atenciosamente,',M,y);doc.setFont('helvetica','bold');doc.text(ORC.assina,M,y+7);doc.setFont('helvetica','normal');doc.text(ORC.contato,M,y+11.5);
+    const nome=`Orcamento-${num}-${(dados.nome||'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}.pdf`;
+    const blob=doc.output('blob');const arq=new File([blob],nome,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[arq]})&&/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)){try{await navigator.share({files:[arq],title:'Orçamento '+num})}catch(e){if(e.name!=='AbortError')throw e}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+    toast('Orçamento em PDF pronto');
+  }catch(e){baixarOrc()}
+  finally{if(botao){botao.disabled=false;botao.innerHTML=txt}}
 }
 function mensagem(){
   const linhas=linhasOrc().map(l=>`*${l.n}.* ${l.cod?`[${l.cod}] `:''}${l.desc}\n    Qtd: ${l.q} · Unit.: ${l.v==null?'sob consulta':brl2(l.v)} · Total: ${l.v==null?'sob consulta':brl2(l.v*l.q)}${ORC.marca?` · Marca: ${ORC.marca}`:''}${l.q10?' (preço de quantidade)':''}`);
